@@ -42,19 +42,19 @@ export function ServicesSection({onSelectProjectType}: ServicesSectionProps) {
     <section id="services" className="mx-auto max-w-6xl px-6 py-20">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
-          <p className="text-sm font-medium text-[#FF7A2F]">01. Web Development Services</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
+          <p className="text-sm font-medium text-acid">01. Web Development Services</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-bone sm:text-4xl [text-wrap:balance]">
             Complete{' '}
             <HighlightText variant="marker">end-to-end</HighlightText>{' '}
             engineering for growing teams
           </h2>
-          <p className="mt-3 text-base text-white/75">
+          <p className="mt-3 text-base text-bone/75">
             One independent engineer handling UI, backend APIs, database architecture, technical SEO, and live Linux VPS deployment.
           </p>
         </div>
 
         <div
-          className="inline-flex w-fit items-center gap-1 rounded-lg border border-white/10 bg-[#14100E] p-1"
+          className="inline-flex w-fit items-center gap-1 rounded-lg border border-bone/10 bg-clay-surface p-1"
           role="tablist"
           aria-label="Services view mode"
         >
@@ -64,14 +64,14 @@ export function ServicesSection({onSelectProjectType}: ServicesSectionProps) {
             aria-selected={!showCode}
             onClick={() => setShowCode(false)}
             className={`relative rounded-md px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-              !showCode ? 'text-white' : 'text-white/65 hover:text-white'
+              !showCode ? 'text-ink' : 'text-bone/65 hover:text-bone'
             }`}
           >
             {!showCode && (
               <motion.span
                 layoutId="services-view-pill"
                 transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                className="absolute inset-0 rounded-md bg-[#C2410C]"
+                className="absolute inset-0 rounded-md bg-acid"
               />
             )}
             <span className="relative z-10">Service Grid</span>
@@ -82,14 +82,14 @@ export function ServicesSection({onSelectProjectType}: ServicesSectionProps) {
             aria-selected={showCode}
             onClick={() => setShowCode(true)}
             className={`relative rounded-md px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-              showCode ? 'text-white' : 'text-white/65 hover:text-white'
+              showCode ? 'text-ink' : 'text-bone/65 hover:text-bone'
             }`}
           >
             {showCode && (
               <motion.span
                 layoutId="services-view-pill"
                 transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                className="absolute inset-0 rounded-md bg-[#C2410C]"
+                className="absolute inset-0 rounded-md bg-acid"
               />
             )}
             <span className="relative z-10">Array Code</span>
@@ -133,27 +133,27 @@ export function ServicesSection({onSelectProjectType}: ServicesSectionProps) {
                   key={service.id}
                   className={`flex flex-col justify-between rounded-2xl border p-6 transition-colors duration-150 ${
                     service.featured
-                      ? 'border-[#EA580C]/55 bg-[#19120E] md:col-span-2'
-                      : 'border-white/10 bg-[#14100E] hover:border-[#EA580C]/50'
+                      ? 'border-acid/55 bg-clay-surface md:col-span-2'
+                      : 'border-bone/10 bg-clay-surface hover:border-acid/50'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#1E1612] text-[#FF7A2F]">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-bone/10 bg-clay-raised text-acid">
                         <IconComponent className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <span className="font-mono text-xs font-semibold text-[#FF7A2F] tabular-nums">
+                      <span className="font-mono text-xs font-semibold text-acid tabular-nums">
                         {service.index}
                       </span>
                     </div>
 
-                    <h3 className="mt-5 text-xl font-bold text-white">{service.title}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-white/80">
+                    <h3 className="mt-5 text-xl font-bold text-bone">{service.title}</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-bone/80">
                       {service.shortDesc}
                     </p>
                   </div>
 
-                  <p className="mt-5 border-t border-white/10 pt-4 font-mono text-xs text-white/65">
+                  <p className="mt-5 border-t border-bone/10 pt-4 font-mono text-xs text-bone/65">
                     {service.deliverables.join(' · ')}
                   </p>
                 </article>
@@ -179,15 +179,15 @@ export function ServicesSection({onSelectProjectType}: ServicesSectionProps) {
         )}
       </AnimatePresence>
 
-      <div className="mt-16 rounded-2xl border border-white/10 bg-[#120E0C] p-7 sm:p-9">
+      <div className="mt-16 rounded-2xl border border-bone/10 bg-clay-deep p-7 sm:p-9">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-medium text-[#FF7A2F]">What I Can Build</p>
-            <h3 className="mt-1.5 text-2xl font-bold tracking-tight text-white">
+            <p className="text-sm font-medium text-acid">What I Can Build</p>
+            <h3 className="mt-1.5 text-2xl font-bold tracking-tight text-bone">
               Solutions tailored to your business model
             </h3>
           </div>
-          <p className="text-xs text-white/65">
+          <p className="text-xs text-bone/65">
             Select any project type to pre-fill your inquiry
           </p>
         </div>
@@ -198,21 +198,21 @@ export function ServicesSection({onSelectProjectType}: ServicesSectionProps) {
               key={item.id}
               type="button"
               onClick={() => onSelectProjectType(item.title)}
-              className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#17120F] p-5 text-left transition-colors duration-150 hover:border-[#EA580C]/70 hover:bg-[#1E1612] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A2F]"
+              className="group flex flex-col justify-between rounded-xl border border-bone/10 bg-clay-surface p-5 text-left transition-colors duration-150 hover:border-acid/70 hover:bg-clay-raised cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className="text-base font-bold text-white group-hover:text-[#FF7A2F] transition-colors">
+                  <h4 className="text-base font-bold text-bone group-hover:text-acid transition-colors">
                     {item.title}
                   </h4>
                   <ArrowRight
-                    className="h-4 w-4 shrink-0 text-white/40 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#FF7A2F]"
+                    className="h-4 w-4 shrink-0 text-bone/40 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-acid"
                     aria-hidden="true"
                   />
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-white/75">{item.outcome}</p>
+                <p className="mt-2 text-xs leading-relaxed text-bone/75">{item.outcome}</p>
               </div>
-              <p className="mt-4 font-mono text-[11px] text-[#FDBA74]/90">{item.typicalStack}</p>
+              <p className="mt-4 font-mono text-[11px] text-acid/90">{item.typicalStack}</p>
             </button>
           ))}
         </div>

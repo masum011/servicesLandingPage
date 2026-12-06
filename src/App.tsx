@@ -36,26 +36,26 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#0A0807] text-white">
+      <div className="min-h-screen bg-clay text-bone">
         <Navbar />
         <main>
           <HeroSection />
           <SectionMarquee />
           <ServicesSection onSelectProjectType={handleSelectProjectType} />
           <div className="mx-auto max-w-6xl px-6">
-            <div className="h-px w-full bg-white/10" />
+            <div className="h-px w-full bg-bone/10" />
           </div>
           <ProcessSection />
           <div className="mx-auto max-w-6xl px-6">
-            <div className="h-px w-full bg-white/10" />
+            <div className="h-px w-full bg-bone/10" />
           </div>
           <ProjectsSection />
           <div className="mx-auto max-w-6xl px-6">
-            <div className="h-px w-full bg-white/10" />
+            <div className="h-px w-full bg-bone/10" />
           </div>
           <TechStackSection />
           <div className="mx-auto max-w-6xl px-6">
-            <div className="h-px w-full bg-white/10" />
+            <div className="h-px w-full bg-bone/10" />
           </div>
           <ExperienceSection />
           <ContactSection selectedProjectType={selectedProjectType} />

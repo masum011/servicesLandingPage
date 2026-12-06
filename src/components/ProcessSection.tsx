@@ -16,12 +16,12 @@ export function ProcessSection() {
   return (
     <section id="process" className="mx-auto max-w-6xl px-6 py-20">
       <div className="max-w-2xl">
-        <p className="text-sm font-medium text-[#FF7A2F]">02. Development Process</p>
-        <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
+        <p className="text-sm font-medium text-acid">02. Development Process</p>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight text-bone sm:text-4xl [text-wrap:balance]">
           Predictable delivery from{' '}
           <HighlightText variant="accent">discovery to VPS launch</HighlightText>
         </h2>
-        <p className="mt-3 text-base text-white/75">
+        <p className="mt-3 text-base text-bone/75">
           Every project follows an eight-stage engineering workflow with transparent milestones, clean code, and measurable performance benchmarks.
         </p>
       </div>
@@ -41,31 +41,31 @@ export function ProcessSection() {
                   onClick={() => setActiveStepId(item.id)}
                   whileHover={{y: -2}}
                   transition={{duration: 0.15}}
-                  className={`flex flex-col justify-between rounded-2xl border p-5 text-left transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A2F] ${
+                  className={`flex flex-col justify-between rounded-2xl border p-5 text-left transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid ${
                     isActive
-                      ? 'border-[#EA580C] bg-[#1C1410]'
-                      : 'border-white/10 bg-[#14100E] hover:border-white/25'
+                      ? 'border-acid bg-clay-raised'
+                      : 'border-bone/10 bg-clay-surface hover:border-bone/25'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold text-[#FF7A2F] tabular-nums">
+                      <span className="font-mono text-xs font-bold text-acid tabular-nums">
                         Step {item.step}
                       </span>
-                      <span className="font-mono text-[11px] text-white/55">{item.deliverable}</span>
+                      <span className="font-mono text-[11px] text-bone/55">{item.deliverable}</span>
                     </div>
-                    <h3 className="mt-3 text-base font-bold text-white">{item.title}</h3>
-                    <p className="mt-2 text-xs leading-relaxed text-white/75">{item.summary}</p>
+                    <h3 className="mt-3 text-base font-bold text-bone">{item.title}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-bone/75">{item.summary}</p>
                   </div>
                 </motion.button>
               );
             })}
       </div>
 
-      <div className="mt-14 rounded-2xl border border-[#EA580C]/30 bg-[#14100E] p-7 sm:p-9">
+      <div className="mt-14 rounded-2xl border border-acid/30 bg-clay-surface p-7 sm:p-9">
         <div className="max-w-2xl">
-          <p className="text-sm font-medium text-[#FF7A2F]">Why Work With Me</p>
-          <h3 className="mt-1.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <p className="text-sm font-medium text-acid">Why Work With Me</p>
+          <h3 className="mt-1.5 text-2xl font-bold tracking-tight text-bone sm:text-3xl">
             Senior ownership without agency overhead
           </h3>
         </div>
@@ -73,7 +73,7 @@ export function ProcessSection() {
         <div className="mt-7 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
           {isLoading
             ? whyWorkWithMe.map((item) => (
-                <div key={item.id} className="border-t border-white/10 pt-4" aria-hidden="true">
+                <div key={item.id} className="border-t border-bone/10 pt-4" aria-hidden="true">
                   <div className="flex items-start gap-2.5">
                     <SkeletonBox className="mt-0.5 h-4 w-4 shrink-0 rounded-full" />
                     <div className="w-full space-y-2">
@@ -84,15 +84,15 @@ export function ProcessSection() {
                 </div>
               ))
             : whyWorkWithMe.map((item) => (
-                <div key={item.id} className="border-t border-white/10 pt-4">
+                <div key={item.id} className="border-t border-bone/10 pt-4">
                   <div className="flex items-start gap-2.5">
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7A2F]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-acid"
                       aria-hidden="true"
                     />
                     <div>
-                      <h4 className="text-sm font-bold text-white">{item.title}</h4>
-                      <p className="mt-1.5 text-xs leading-relaxed text-white/75">{item.detail}</p>
+                      <h4 className="text-sm font-bold text-bone">{item.title}</h4>
+                      <p className="mt-1.5 text-xs leading-relaxed text-bone/75">{item.detail}</p>
                     </div>
                   </div>
                 </div>

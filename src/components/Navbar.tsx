@@ -71,6 +71,15 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hoveredHref, setHoveredHref] = useState<NavHref | null>(null);
   const [activeHref, setActiveHref] = useState<NavHref>('#services');
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 0);
+
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, {passive: true});
+    return () => window.removeEventListener('scroll', updateScrollState);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -96,7 +105,11 @@ export function Navbar() {
   const hoveredTab = navTabs.find((t) => t.href === hoveredHref) ?? null;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0A0807]/90 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 transition-colors motion-reduce:transition-none ${
+        isScrolled ? 'bg-clay-deep' : 'bg-transparent'
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6">
         <a
           href="#top"
@@ -106,7 +119,7 @@ export function Navbar() {
             setHoveredHref(null);
             window.scrollTo({top: 0, behavior: 'smooth'});
           }}
-          className="flex items-center shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A2F]"
+          className="flex items-center shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid"
         >
           <img
             src="/assets/aistudio/MR_Logo-selection__1__7b8008e4.png"
@@ -135,22 +148,22 @@ export function Navbar() {
                     e.preventDefault();
                     scrollToSection(tab.href);
                   }}
-                  className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A2F] ${
-                    isHovered || isActive ? 'text-white' : 'text-white/75 hover:text-white'
+                  className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid ${
+                    isHovered || isActive ? 'text-bone' : 'text-bone/75 hover:text-bone'
                   }`}
                 >
                   {isHovered && (
                     <motion.span
                       layoutId="nav-hover-bg"
                       transition={{duration: 0.18, ease: [0.16, 1, 0.3, 1]}}
-                      className="absolute inset-0 rounded-lg bg-[#C2410C]/25 ring-1 ring-[#FF7A2F]/40"
+                      className="absolute inset-0 rounded-lg bg-acid/25 ring-1 ring-acid/40"
                     />
                   )}
                   {(isHovered || (!hoveredHref && isActive)) && (
                     <motion.span
                       layoutId="nav-hover-underline"
                       transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                      className="absolute right-3.5 bottom-1 left-3.5 h-[2px] rounded-full bg-[#FF7A2F]"
+                      className="absolute right-3.5 bottom-1 left-3.5 h-[2px] rounded-full bg-acid"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -167,24 +180,24 @@ export function Navbar() {
                 animate={{opacity: 1, y: 0}}
                 exit={{opacity: 0, y: 4}}
                 transition={{duration: 0.16, ease: [0.16, 1, 0.3, 1]}}
-                className="absolute top-full left-1/2 z-50 w-[380px] -translate-x-1/2 pt-2.5"
+                className="absolute top-full right-0 z-50 w-[380px] pt-2.5"
               >
-                <div className="rounded-2xl border border-[#EA580C]/40 bg-[#14100E] p-5 shadow-2xl">
-                  <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
-                    <span className="font-display text-sm font-bold text-[#FF7A2F]">
+                <div className="rounded-2xl border border-acid/40 bg-clay-surface p-5 shadow-2xl">
+                  <div className="flex items-center justify-between gap-2 border-b border-bone/10 pb-3">
+                    <span className="font-display text-sm font-bold text-acid">
                       {hoveredTab.label}
                     </span>
                     <button
                       type="button"
                       onClick={() => scrollToSection(hoveredTab.href)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-white/80 transition-colors hover:text-[#FF7A2F] cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-bone/80 transition-colors hover:text-acid cursor-pointer"
                     >
                       View section
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
 
-                  <p className="mt-3 text-xs leading-relaxed text-white/75">
+                  <p className="mt-3 text-xs leading-relaxed text-bone/75">
                     {hoveredTab.summary}
                   </p>
 
@@ -194,12 +207,12 @@ export function Navbar() {
                         key={item.title}
                         type="button"
                         onClick={() => scrollToSection(hoveredTab.href)}
-                        className="flex w-full items-baseline justify-between gap-3 rounded-lg border border-white/5 bg-[#1B1512] px-3 py-2 text-left transition-colors duration-150 hover:border-[#EA580C]/50 hover:bg-[#221915] cursor-pointer"
+                        className="flex w-full items-baseline justify-between gap-3 rounded-lg border border-bone/5 bg-clay-raised px-3 py-2 text-left transition-colors duration-150 hover:border-acid/50 hover:bg-clay-raised cursor-pointer"
                       >
-                        <span className="truncate text-xs font-semibold text-white">
+                        <span className="truncate text-xs font-semibold text-bone">
                           {item.title}
                         </span>
-                        <span className="shrink-0 font-mono text-[11px] text-[#FDBA74]">
+                        <span className="shrink-0 font-mono text-[11px] text-acid">
                           {item.meta}
                         </span>
                       </button>
@@ -211,28 +224,15 @@ export function Navbar() {
           </AnimatePresence>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection('#contact');
-            }}
-            className="hidden md:inline-flex items-center justify-center rounded-lg bg-[#C2410C] px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#EA580C] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-          >
-            Start Project
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-white transition-colors hover:border-[#FF7A2F] md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A2F]"
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-bone/15 text-bone transition-colors hover:border-acid md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid"
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
 
       <AnimatePresence>
@@ -242,7 +242,7 @@ export function Navbar() {
             animate={{opacity: 1, y: 0}}
             exit={{opacity: 0, y: -8}}
             transition={{duration: 0.18, ease: [0.16, 1, 0.3, 1]}}
-            className="border-t border-white/10 bg-[#120E0C] px-6 py-4 md:hidden"
+            className="border-t border-bone/10 bg-clay-deep px-6 py-4 md:hidden"
           >
             <nav className="flex flex-col gap-3" aria-label="Mobile Navigation">
               {navTabs.map((tab) => (
@@ -253,21 +253,11 @@ export function Navbar() {
                     e.preventDefault();
                     scrollToSection(tab.href);
                   }}
-                  className="py-2 text-base font-medium text-white/90 hover:text-[#FF7A2F] transition-colors whitespace-nowrap"
+                  className="py-2 text-base font-medium text-bone/90 hover:text-acid transition-colors whitespace-nowrap"
                 >
                   {tab.label}
                 </a>
               ))}
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection('#contact');
-                }}
-                className="mt-2 inline-flex h-11 items-center justify-center rounded-lg bg-[#C2410C] px-4 text-sm font-semibold text-white hover:bg-[#EA580C] transition-colors whitespace-nowrap"
-              >
-                Start Project
-              </a>
             </nav>
           </motion.div>
         )}
