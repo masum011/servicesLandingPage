@@ -1,6 +1,6 @@
-# MDev — Masum Reza | Full-Stack Web Development Services
+# MDev — Masum Reza | Software Development and IT Support
 
-Official portfolio and full-stack web development service landing page for **Masum Reza** ([masumdev.in](https://masumdev.in)).
+Portfolio and service website for **Masum Reza**, a software developer and technical support provider based in Chanchal, Malda. [masumdev.in](https://masumdev.in)
 
 ## Overview
 
@@ -13,8 +13,8 @@ Built to present end-to-end web engineering services—from UI/UX planning and R
 - **8-Stage Development Process**: Interactive workflow covering Discovery, UI/UX Planning, Frontend, Backend & Database, Testing, SEO & Performance, VPS Deployment, and Maintenance.
 - **Project Case Studies**: Filterable portfolio (`YenoPay`, `Jeevan Amruttam`, `Apna Tea`, `Offline-First DataGrid & Auth Suite`) with detailed modal case studies, feature breakdowns, and code-array views.
 - **Interactive Resume & PDF Download**: Dual-view CV modal (`Structured CV` and printable `A4 CV Sheet`) plus reliable client-side PDF download.
-- **Content-Matched Skeleton Loading**: Reusable skeleton primitives and section-matched placeholders with `prefers-reduced-motion` support and zero layout shift.
-- **Technical SEO**: Includes `public/robots.txt`, `public/sitemap.xml`, OpenGraph & Twitter cards, canonical URL handling, and `Schema.org` `ProfessionalService` JSON-LD metadata.
+- **Local services**: Doorstep IT support, remote assistance, development inquiries, coverage, and FAQs.
+- **Technical SEO**: Prerendered homepage, sitemap, robots.txt, canonical URL, social cards, and build-time Schema.org JSON-LD. See [SEO_SETUP.md](SEO_SETUP.md) for deployment and Google setup.
 
 ## Tech Stack
 
@@ -24,14 +24,15 @@ Built to present end-to-end web engineering services—from UI/UX planning and R
 ## Project Structure
 
 ```text
-├── index.html                  # Document head, SEO meta tags, OpenGraph & JSON-LD
+├── index.html                  # Metadata and prerender template
+├── scripts/prerender.tsx       # Static homepage and JSON-LD generation
 ├── package.json                # Project metadata, scripts & dependencies
 ├── public/
 │   ├── assets/                 # Logo and downloadable CV PDF
 │   ├── robots.txt              # Search crawler directives
 │   └── sitemap.xml             # XML sitemap for https://masumdev.in/
 └── src/
-    ├── App.tsx                 # Main layout & dynamic canonical URL sync
+    ├── App.tsx                 # Homepage layout
     ├── index.css               # Tailwind CSS import, theme tokens & shimmer keyframes
     ├── components/             # Page sections, navbar, modals & ResilientImage
     │   └── skeletons/          # Content-matched skeleton primitives & section skeletons
@@ -47,7 +48,7 @@ Built to present end-to-end web engineering services—from UI/UX planning and R
 
 ### Prerequisites
 
-- Node.js 18+ and npm
+- Node.js 22.12+ and npm
 
 ### Installation & Development
 
@@ -64,7 +65,7 @@ npm run dev
 | Command           | Description                              |
 | ----------------- | ---------------------------------------- |
 | `npm run dev`     | Start Vite development server (`:3000`)  |
-| `npm run build`   | Build production assets to `dist/`       |
+| `npm run build`   | Build assets and prerender the homepage into `dist/` |
 | `npm run preview` | Preview the production build locally     |
 | `npm run lint`    | Run TypeScript type checking (`tsc`)     |
 | `npm run clean`   | Remove `dist/` build artifacts           |

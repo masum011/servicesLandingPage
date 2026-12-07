@@ -36,7 +36,7 @@ const serviceIcons: Record<string, typeof Layers> = {
 
 export function ServicesSection({onSelectProjectType}: ServicesSectionProps) {
   const [showCode, setShowCode] = useState(false);
-  const isLoading = useAsyncLoad(showCode ? 'code' : 'grid', 220);
+  const isLoading = useAsyncLoad(showCode ? 'code' : 'grid', 220, true);
 
   return (
     <section id="services" className="mx-auto max-w-6xl px-6 py-20">
@@ -97,7 +97,7 @@ export function ServicesSection({onSelectProjectType}: ServicesSectionProps) {
         </div>
       </div>
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         {isLoading ? (
           <motion.div
             key={`services-skeleton-${showCode ? 'code' : 'grid'}`}

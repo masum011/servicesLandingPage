@@ -210,17 +210,18 @@ export function SectionMarquee() {
         </div>
       </div>
 
-      <div className="group relative mt-10 overflow-hidden">
+      <div tabIndex={0} aria-label="Scrolling technologies. Focus to pause." className="group relative mt-10 overflow-hidden">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-clay to-transparent sm:w-28" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-clay to-transparent sm:w-28" />
 
-        <div className="flex w-max animate-marquee items-center gap-5 px-4 group-hover:[animation-play-state:paused]">
+        <div className="flex w-max animate-marquee items-center gap-5 px-4 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center">
           {[...skillCards, ...skillCards].map((skill, index) => (
             <motion.div
               key={`${skill.name}-${index}`}
+              aria-hidden={index >= skillCards.length ? true : undefined}
               whileHover={{y: -4}}
               transition={{duration: 0.16, ease: [0.16, 1, 0.3, 1]}}
-              className="relative flex h-32 w-36 shrink-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border border-bone/10 bg-clay-surface px-4 transition-colors duration-150 hover:border-acid"
+              className="relative flex h-32 w-36 shrink-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border border-bone/10 bg-clay-surface px-4 transition-colors duration-150 hover:border-acid motion-reduce:aria-hidden:hidden"
             >
               <div className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-acid/60 to-transparent" />
               <div className="flex h-10 w-10 items-center justify-center">{skill.icon}</div>

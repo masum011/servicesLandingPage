@@ -91,11 +91,11 @@ export const developerProfile = {
   whatsappNumber: '919800141571',
   whatsappUrl:
     'https://wa.me/919800141571?text=Hi%20Masum%2C%20I%20would%20like%20to%20discuss%20a%20web%20development%20project.',
-  location: 'Kolkata, India · Serving Clients Worldwide',
+  location: 'Chanchal, Malda, West Bengal, India',
   availability: 'Available for New Client Projects & Retainers',
   cvPdfPath: '/assets/aistudio/MasumReza_Frontend_914d87a5.pdf',
   cvFileName: 'MasumReza_Frontend_CV.pdf',
-  portfolioUrl: 'https://masumdev.in',
+  portfolioUrl: 'https://masumdev.in/',
   githubUrl: 'https://github.com/masum011',
   linkedinUrl: 'https://www.linkedin.com/in/masum-reza',
   summary:

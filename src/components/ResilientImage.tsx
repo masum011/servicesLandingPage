@@ -25,8 +25,9 @@ export function ResilientImage({src, alt, fallbackTitle, className = ''}: Resili
     return (
       <div
         className={`flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-clay-raised via-clay-deep to-clay-raised border border-bone/10 p-6 text-center ${className}`}
-        role="img"
-        aria-label={alt}
+        role={alt ? 'img' : undefined}
+        aria-label={alt || undefined}
+        aria-hidden={alt ? undefined : true}
       >
         <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-acid/25 text-acid">
           <Code2 className="h-5 w-5" aria-hidden="true" />
@@ -48,12 +49,12 @@ export function ResilientImage({src, alt, fallbackTitle, className = ''}: Resili
         ref={imgRef}
         src={src}
         alt={alt}
+        loading="lazy"
+        decoding="async"
         referrerPolicy="no-referrer"
         onLoad={() => setStatus('loaded')}
         onError={() => setStatus('error')}
-        className={`${className} transition-opacity duration-200 ${
-          status === 'loaded' ? 'opacity-100' : 'opacity-0'
-        }`}
+        className={`relative ${className}`}
       />
     </div>
   );

@@ -91,11 +91,11 @@ export function ContactSection({selectedProjectType}: ContactSectionProps) {
           <div>
             <p className="text-sm font-medium text-acid">06. Start Your Project</p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-bone sm:text-4xl [text-wrap:balance]">
-              Ready to build your{' '}
-              <HighlightText variant="marker">web application</HighlightText>?
+              Discuss a project or{' '}
+              <HighlightText variant="marker">request support</HighlightText>
             </h2>
             <p className="mt-4 text-base leading-relaxed text-bone/80">
-              Tell me about your timeline and goals. Whether you need a new SaaS MVP, a company website, or VPS deployment, you work directly with me from day one.
+              Tell me about your project and timeline, or contact me directly for remote or doorstep technical support.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -120,7 +120,7 @@ export function ContactSection({selectedProjectType}: ContactSectionProps) {
 
           <div className="mt-8 space-y-4 border-t border-bone/10 pt-6">
             <div>
-              <p className="text-xs font-medium text-bone/60">Direct Email &amp; WhatsApp</p>
+              <p className="text-xs font-medium text-bone/60">Direct contact</p>
               <div className="mt-1.5 flex flex-wrap items-center gap-3">
                 <a
                   href={`mailto:${developerProfile.email}`}
@@ -146,9 +146,9 @@ export function ContactSection({selectedProjectType}: ContactSectionProps) {
                   )}
                 </button>
               </div>
-              <p className="mt-1 font-mono text-xs text-bone/75 tabular-nums">
+              <a href={`tel:${developerProfile.phone.replaceAll(' ', '')}`} className="mt-1 inline-block font-mono text-sm text-bone/90 tabular-nums hover:text-acid">
                 {developerProfile.phone}
-              </p>
+              </a>
             </div>
 
             <div>
@@ -240,6 +240,7 @@ export function ContactSection({selectedProjectType}: ContactSectionProps) {
                   <input
                     id="contact-name"
                     type="text"
+                    autoComplete="name"
                     required
                     value={formState.name}
                     onChange={(e) => setFormState({...formState, name: e.target.value})}
@@ -254,6 +255,7 @@ export function ContactSection({selectedProjectType}: ContactSectionProps) {
                   <input
                     id="contact-email"
                     type="email"
+                    autoComplete="email"
                     required
                     value={formState.email}
                     onChange={(e) => setFormState({...formState, email: e.target.value})}

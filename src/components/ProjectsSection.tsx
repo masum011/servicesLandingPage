@@ -1,13 +1,14 @@
-import {useMemo, useState} from 'react';
+import {lazy, Suspense, useMemo, useState} from 'react';
 import {ArrowUpRight, ExternalLink, Github} from 'lucide-react';
 import {AnimatePresence, motion} from 'motion/react';
 import {projects, type ProjectItem} from '../data/portfolioData';
 import {useAsyncLoad} from '../hooks/useAsyncLoad';
 import {CodeArrayViewer} from './CodeArrayViewer';
 import {HighlightText} from './HighlightText';
-import {ProjectModal} from './ProjectModal';
 import {ResilientImage} from './ResilientImage';
 import {CodeArraySkeleton, ProjectCardSkeleton} from './skeletons/SectionSkeletons';
+
+const ProjectModal = lazy(() => import('./ProjectModal').then(({ProjectModal}) => ({default: ProjectModal})));
 
 const categories = ['All', 'Next.js', 'React.js', 'FinTech & RBAC', 'Full-Stack'] as const;
 type CategoryFilter = (typeof categories)[number];
@@ -16,9 +17,10 @@ type ProjectViewMode = 'visual' | 'code';
 export function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All');
   const [viewMode, setViewMode] = useState<ProjectViewMode>('visual');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  // Keep the modal mounted after the first selection so its exit animation can finish.
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>();
 
-  const isLoading = useAsyncLoad(`${activeCategory}-${viewMode}`, 240);
+  const isLoading = useAsyncLoad(`${activeCategory}-${viewMode}`, 240, true);
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === 'All') return projects;
@@ -112,7 +114,7 @@ export function ProjectsSection() {
         </div>
       </div>
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         {isLoading ? (
           <motion.div
             key={`skeleton-${activeCategory}-${viewMode}`}
@@ -155,7 +157,7 @@ export function ProjectsSection() {
                   <div className="relative aspect-[4/3] overflow-hidden border-b border-bone/10 bg-clay-deep">
                     <ResilientImage
                       src={project.image}
-                      alt={project.title}
+                      alt=""
                       fallbackTitle={project.title}
                       className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                     />
@@ -253,7 +255,11 @@ export function ProjectsSection() {
         )}
       </AnimatePresence>
 
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      {selectedProject !== undefined && (
+        <Suspense fallback={null}>
+          <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+        </Suspense>
+      )}
     </section>
   );
 }

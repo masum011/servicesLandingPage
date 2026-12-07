@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {lazy, Suspense, useEffect, useState} from 'react';
 import {
   Check,
   Copy,
@@ -8,11 +8,12 @@ import {
   Mail,
   MessageCircle,
 } from 'lucide-react';
-import {AnimatePresence, motion} from 'motion/react';
+import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {developerProfile, heroMetrics} from '../data/portfolioData';
 import {HighlightText} from './HighlightText';
-import {ResumeModal} from './ResumeModal';
 import {HeroSectionSkeleton} from './skeletons/SectionSkeletons';
+
+const ResumeModal = lazy(() => import('./ResumeModal').then(({ResumeModal}) => ({default: ResumeModal})));
 
 const rollingCapabilities = [
   'SaaS Platforms',
@@ -54,17 +55,19 @@ interface HeroSectionProps {
 
 export function HeroSection({isLoading = false}: HeroSectionProps) {
   const [copiedCode, setCopiedCode] = useState(false);
-  const [resumeOpen, setResumeOpen] = useState(false);
+  // Keep the modal mounted after the first open so its exit animation can finish.
+  const [resumeOpen, setResumeOpen] = useState<boolean>();
   const [capIndex, setCapIndex] = useState(0);
   const [capPaused, setCapPaused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (capPaused) return;
+    if (capPaused || prefersReducedMotion) return;
     const timer = window.setInterval(() => {
       setCapIndex((prev) => (prev + 1) % rollingCapabilities.length);
     }, 2400);
     return () => window.clearInterval(timer);
-  }, [capPaused]);
+  }, [capPaused, prefersReducedMotion]);
 
   const handleCopyCode = async () => {
     try {
@@ -87,7 +90,7 @@ export function HeroSection({isLoading = false}: HeroSectionProps) {
       <div className="mx-auto max-w-6xl px-6 pt-12 pb-16 lg:pt-16 lg:pb-20">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
           <motion.div
-            initial={{opacity: 0, y: 14}}
+            initial={false}
             animate={{opacity: 1, y: 0}}
             transition={{duration: 0.45, ease: [0.16, 1, 0.3, 1]}}
             className="flex flex-col items-start lg:col-span-6"
@@ -124,15 +127,17 @@ export function HeroSection({isLoading = false}: HeroSectionProps) {
             </p>
 
             <h1 className="mt-4 text-[clamp(2.25rem,3.9vw,3.4rem)] font-bold leading-[1.12] tracking-tight text-bone [text-wrap:balance]">
-              From{' '}
-              <HighlightText variant="marker">Idea to Production</HighlightText> — I Build{' '}
-              <HighlightText variant="accent">Complete Web Applications</HighlightText>.
+              <HighlightText variant="marker">Software Developer</HighlightText> and{' '}
+              <HighlightText variant="accent">Technical Support</HighlightText> in Chanchal
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-bone/80 sm:text-[17px]">
-              I help startups, businesses, and individuals build modern, scalable, SEO-friendly web applications with intuitive UI, reliable backend systems, optimized databases, and production-ready deployment.
+              I build websites, web apps, and mobile apps for businesses in Malda and remote clients. I also provide doorstep IT support in Chanchal and remote help with software and website issues.
             </p>
 
+            <a href="#local-services" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-acid px-4 text-sm font-semibold text-ink hover:bg-acid-soft">
+              Explore Local Services
+            </a>
             <div className="mt-7 flex flex-wrap items-center gap-3" aria-label="Direct contact and profiles">
               <a
                 href={developerProfile.whatsappUrl}
@@ -146,7 +151,7 @@ export function HeroSection({isLoading = false}: HeroSectionProps) {
               </a>
               <a
                 href={`mailto:${developerProfile.email}`}
-                aria-label="Email Masum Reza"
+                aria-label={`Email ${developerProfile.name}`}
                 className="inline-flex h-10 items-center gap-2 rounded-lg border border-bone/10 bg-clay-surface px-3.5 text-xs font-medium text-bone/85 transition-colors duration-150 hover:border-acid hover:text-acid"
               >
                 <Mail className="h-4 w-4 text-acid" aria-hidden="true" />
@@ -182,7 +187,7 @@ export function HeroSection({isLoading = false}: HeroSectionProps) {
           </motion.div>
 
           <motion.div
-            initial={{opacity: 0, y: 14}}
+            initial={{y: 14}}
             animate={{opacity: 1, y: 0}}
             transition={{duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1]}}
             className="lg:col-span-6"
@@ -291,7 +296,7 @@ export function HeroSection({isLoading = false}: HeroSectionProps) {
         </div>
 
         <motion.div
-          initial={{opacity: 0, y: 12}}
+          initial={{y: 12}}
           animate={{opacity: 1, y: 0}}
           transition={{duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1]}}
           className="mt-12 grid grid-cols-2 gap-4 rounded-2xl border border-bone/10 bg-clay-surface p-6 sm:grid-cols-4"
@@ -312,7 +317,11 @@ export function HeroSection({isLoading = false}: HeroSectionProps) {
         </motion.div>
       </div>
 
-      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+      {resumeOpen !== undefined && (
+        <Suspense fallback={null}>
+          <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+        </Suspense>
+      )}
     </section>
   );
 }

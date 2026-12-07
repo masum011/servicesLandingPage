@@ -8,7 +8,7 @@ import {CodeArraySkeleton, TechStackCardSkeleton} from './skeletons/SectionSkele
 
 export function TechStackSection() {
   const [showCodeArray, setShowCodeArray] = useState(false);
-  const isLoading = useAsyncLoad(showCodeArray ? 'code' : 'matrix', 220);
+  const isLoading = useAsyncLoad(showCodeArray ? 'code' : 'matrix', 220, true);
 
   return (
     <section id="tech-stack" className="mx-auto max-w-6xl px-6 py-20">
@@ -68,7 +68,7 @@ export function TechStackSection() {
         </div>
       </div>
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         {isLoading ? (
           <motion.div
             key={`stack-skeleton-${showCodeArray ? 'code' : 'matrix'}`}

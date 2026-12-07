@@ -25,6 +25,15 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
   }
+
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-acid);
+    outline-offset: 3px;
+  }
 }
 
 @keyframes marquee-scroll {
@@ -61,6 +70,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-marquee,
   .skeleton-shimmer {
     animation: none;

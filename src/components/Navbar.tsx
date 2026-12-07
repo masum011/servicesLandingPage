@@ -62,7 +62,7 @@ const navTabs: NavTab[] = [
     items: [
       {title: 'WhatsApp Direct Chat', meta: developerProfile.phone},
       {title: developerProfile.email, meta: 'Direct Email'},
-      {title: developerProfile.location, meta: 'Remote Worldwide'},
+      {title: developerProfile.location, meta: 'Doorstep and remote support'},
     ],
   },
 ];
@@ -98,7 +98,7 @@ export function Navbar() {
     setActiveHref(href);
     const el = document.querySelector(href);
     if (el) {
-      el.scrollIntoView({behavior: 'smooth'});
+      el.scrollIntoView();
     }
   };
 
@@ -113,19 +113,20 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6">
         <a
           href="#top"
-          aria-label="Masum Reza — Back to top"
+          aria-label={`TechCare Portfolio by ${developerProfile.name}, back to top`}
           onClick={(e) => {
             e.preventDefault();
             setHoveredHref(null);
-            window.scrollTo({top: 0, behavior: 'smooth'});
+            window.scrollTo({top: 0});
           }}
           className="flex items-center shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid"
         >
           <img
-            src="/assets/aistudio/MR_Logo-selection__1__7b8008e4.png"
-            alt="MDev — Masum Reza Logo"
-            referrerPolicy="no-referrer"
-            className="h-9 w-auto object-contain"
+            src="/assets/brand/techcare-logo-transparent.png"
+            alt=""
+            width={1064}
+            height={324}
+            className="h-auto w-36 sm:w-44 lg:w-48"
           />
         </a>
 

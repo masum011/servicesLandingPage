@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useState} from 'react';
 import {MotionConfig} from 'motion/react';
 import {Navbar} from './components/Navbar';
 import {HeroSection} from './components/HeroSection';
@@ -10,36 +10,29 @@ import {TechStackSection} from './components/TechStackSection';
 import {ExperienceSection} from './components/ExperienceSection';
 import {ContactSection} from './components/ContactSection';
 import {Footer} from './components/Footer';
+import {LocalFaqSection, LocalServicesSection} from './components/LocalServicesSection';
 
 export default function App() {
   const [selectedProjectType, setSelectedProjectType] = useState<string | undefined>(undefined);
-
-  useEffect(() => {
-    const currentUrl = `${window.location.origin}${window.location.pathname}`;
-    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonical) {
-      canonical.href = currentUrl;
-    }
-    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
-    if (ogUrl) {
-      ogUrl.content = currentUrl;
-    }
-  }, []);
 
   const handleSelectProjectType = (projectType: string) => {
     setSelectedProjectType(projectType);
     const contactEl = document.querySelector('#contact');
     if (contactEl) {
-      contactEl.scrollIntoView({behavior: 'smooth'});
+      contactEl.scrollIntoView();
     }
   };
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-clay text-bone">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-acid focus:px-4 focus:py-2 focus:text-ink">
+          Skip to content
+        </a>
         <Navbar />
-        <main>
+        <main id="main-content" tabIndex={-1}>
           <HeroSection />
+          <LocalServicesSection />
           <SectionMarquee />
           <ServicesSection onSelectProjectType={handleSelectProjectType} />
           <div className="mx-auto max-w-6xl px-6">
@@ -58,6 +51,7 @@ export default function App() {
             <div className="h-px w-full bg-bone/10" />
           </div>
           <ExperienceSection />
+          <LocalFaqSection />
           <ContactSection selectedProjectType={selectedProjectType} />
         </main>
         <Footer />

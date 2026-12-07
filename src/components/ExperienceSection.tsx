@@ -11,7 +11,7 @@ type ExperienceViewMode = 'split' | 'visual' | 'code';
 export function ExperienceSection() {
   const [viewMode, setViewMode] = useState<ExperienceViewMode>('split');
   const [selectedExpId, setSelectedExpId] = useState<string>(experiences[0].id);
-  const isLoading = useAsyncLoad(viewMode, 220);
+  const isLoading = useAsyncLoad(viewMode, 220, true);
 
   return (
     <section id="experience" className="mx-auto max-w-6xl px-6 py-20">
@@ -66,7 +66,7 @@ export function ExperienceSection() {
         </div>
       </div>
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         {isLoading ? (
           <motion.div
             key={`exp-skeleton-${viewMode}`}

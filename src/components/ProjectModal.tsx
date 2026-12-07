@@ -68,7 +68,7 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
             <div className="mt-6 overflow-hidden rounded-xl border border-bone/10">
               <ResilientImage
                 src={project.image}
-                alt={project.title}
+                alt=""
                 fallbackTitle={project.title}
                 className="aspect-[16/9] w-full object-cover"
               />

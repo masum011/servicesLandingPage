@@ -3,12 +3,12 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Masum Reza (MDev) — Full-Stack Web Development Services landing page and portfolio.",
+  "description": "Masum Reza (MDev) — Software development and technical support portfolio.",
   "homepage": "https://masumdev.in",
   "author": "Masum Reza <masumre1010@gmail.com>",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr scripts/prerender.tsx --outDir build && node build/prerender.js",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"

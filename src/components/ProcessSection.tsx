@@ -9,7 +9,7 @@ import {SkeletonBox, TextSkeleton} from './skeletons/SkeletonPrimitives';
 
 export function ProcessSection() {
   const [activeStepId, setActiveStepId] = useState<string>(developmentProcess[0].id);
-  const isLoading = useAsyncLoad('process', 220);
+  const isLoading = useAsyncLoad('process', 220, true);
   const activeStep =
     developmentProcess.find((s) => s.id === activeStepId) ?? developmentProcess[0];
 
@@ -38,6 +38,7 @@ export function ProcessSection() {
                 <motion.button
                   key={item.id}
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => setActiveStepId(item.id)}
                   whileHover={{y: -2}}
                   transition={{duration: 0.15}}
@@ -54,7 +55,7 @@ export function ProcessSection() {
                       </span>
                       <span className="font-mono text-[11px] text-bone/55">{item.deliverable}</span>
                     </div>
-                    <h3 className="mt-3 text-base font-bold text-bone">{item.title}</h3>
+                    <span className="mt-3 block font-display text-base font-bold text-bone">{item.title}</span>
                     <p className="mt-2 text-xs leading-relaxed text-bone/75">{item.summary}</p>
                   </div>
                 </motion.button>
