@@ -8,7 +8,7 @@ export function SkeletonBox({className = ''}: SkeletonBaseProps) {
   return (
     <div
       aria-hidden="true"
-      className={`skeleton-shimmer rounded-md bg-bone/[0.06] ${className}`}
+      className={`skeleton-shimmer rounded-md bg-foreground/[0.06] ${className}`}
     />
   );
 }
@@ -91,7 +91,7 @@ export function ImageSkeleton({
   return (
     <div
       aria-hidden="true"
-      className={`skeleton-shimmer relative overflow-hidden bg-clay-surface ${aspectClass} ${roundedClass} ${className}`}
+      className={`skeleton-shimmer relative overflow-hidden bg-surface ${aspectClass} ${roundedClass} ${className}`}
     />
   );
 }
@@ -126,7 +126,7 @@ export function CardSkeleton({children, className = ''}: CardSkeletonProps) {
   return (
     <div
       aria-hidden="true"
-      className={`rounded-2xl border border-bone/10 bg-clay-surface p-6 ${className}`}
+      className={`rounded-2xl border border-foreground/10 bg-surface p-6 ${className}`}
     >
       {children}
     </div>

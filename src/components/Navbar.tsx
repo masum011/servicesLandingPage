@@ -1,268 +1,55 @@
-import {useEffect, useState} from 'react';
-import {ArrowRight, Menu, X} from 'lucide-react';
-import {AnimatePresence, motion} from 'motion/react';
-import {
-  developerProfile,
-  developmentProcess,
-  projects,
-  services,
-  techStackCategories,
-} from '../data/portfolioData';
+﻿import {useState} from 'react';
+import {ArrowUpRight, Menu, X} from 'lucide-react';
+import {developerProfile} from '../data/portfolioData';
 
-type NavHref = '#services' | '#process' | '#projects' | '#tech-stack' | '#contact';
-
-interface NavTab {
-  label: string;
-  href: NavHref;
-  summary: string;
-  items: {title: string; meta: string}[];
-}
-
-const navTabs: NavTab[] = [
-  {
-    label: 'Services',
-    href: '#services',
-    summary: 'End-to-end full-stack web development from UI design to VPS deployment.',
-    items: services.slice(0, 4).map((srv) => ({
-      title: srv.title,
-      meta: srv.index,
-    })),
-  },
-  {
-    label: 'Process',
-    href: '#process',
-    summary: 'Structured 8-stage workflow with transparent milestones and clean code.',
-    items: developmentProcess.slice(0, 4).map((step) => ({
-      title: step.title,
-      meta: `Step ${step.step}`,
-    })),
-  },
-  {
-    label: 'Work',
-    href: '#projects',
-    summary: 'Production client platforms: YenoPay, Jeevan Amruttam, Apna Tea & RBAC consoles.',
-    items: projects.map((proj) => ({
-      title: proj.title,
-      meta: proj.metrics.uptime,
-    })),
-  },
-  {
-    label: 'Stack',
-    href: '#tech-stack',
-    summary: 'React, Next.js, Node.js, PostgreSQL, Supabase, MongoDB, Nginx & Linux VPS.',
-    items: techStackCategories.map((cat) => ({
-      title: cat.domain,
-      meta: `${cat.tools.length} core tools`,
-    })),
-  },
-  {
-    label: 'Contact',
-    href: '#contact',
-    summary: developerProfile.availability,
-    items: [
-      {title: 'WhatsApp Direct Chat', meta: developerProfile.phone},
-      {title: developerProfile.email, meta: 'Direct Email'},
-      {title: developerProfile.location, meta: 'Doorstep and remote support'},
-    ],
-  },
+const links = [
+  {label: 'About', href: '#about'},
+  {label: 'Work', href: '#projects'},
+  {label: 'Experience', href: '#experience'},
+  {label: 'Process', href: '#process'},
+  {label: 'Stack', href: '#tech-stack'},
 ];
 
 export function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [hoveredHref, setHoveredHref] = useState<NavHref | null>(null);
-  const [activeHref, setActiveHref] = useState<NavHref>('#services');
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const updateScrollState = () => setIsScrolled(window.scrollY > 0);
-
-    updateScrollState();
-    window.addEventListener('scroll', updateScrollState, {passive: true});
-    return () => window.removeEventListener('scroll', updateScrollState);
-  }, []);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setHoveredHref(null);
-        setMobileOpen(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
-
-  const scrollToSection = (href: NavHref) => {
-    setMobileOpen(false);
-    setHoveredHref(null);
-    setActiveHref(href);
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView();
-    }
-  };
-
-  const hoveredTab = navTabs.find((t) => t.href === hoveredHref) ?? null;
+  const [open, setOpen] = useState(false);
 
   return (
-    <header
-      className={`sticky top-0 z-40 transition-colors motion-reduce:transition-none ${
-        isScrolled ? 'bg-clay-deep' : 'bg-transparent'
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6">
-        <a
-          href="#top"
-          aria-label={`TechCare Portfolio by ${developerProfile.name}, back to top`}
-          onClick={(e) => {
-            e.preventDefault();
-            setHoveredHref(null);
-            window.scrollTo({top: 0});
-          }}
-          className="flex items-center shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid"
-        >
-          <img
-            src="/assets/brand/techcare-logo-transparent.png"
-            alt=""
-            width={1064}
-            height={324}
-            className="h-auto w-36 sm:w-44 lg:w-48"
-          />
+    <header className="sticky top-0 z-40 border-b border-foreground/10 bg-surface">
+      <div className="content-shell relative flex min-h-14 items-center gap-6">
+        <a href="#top" onClick={() => setOpen(false)} className="shrink-0 text-base font-semibold tracking-tight" aria-label={developerProfile.name + ', back to top'}>
+          {developerProfile.handle}
         </a>
-
-        <div
-          className="relative hidden md:flex items-center"
-          onMouseLeave={() => setHoveredHref(null)}
-        >
-          <nav className="flex items-center gap-2" aria-label="Primary Navigation">
-            {navTabs.map((tab) => {
-              const isHovered = hoveredHref === tab.href;
-              const isActive = activeHref === tab.href;
-
-              return (
-                <a
-                  key={tab.href}
-                  href={tab.href}
-                  onMouseEnter={() => setHoveredHref(tab.href)}
-                  onFocus={() => setHoveredHref(tab.href)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(tab.href);
-                  }}
-                  className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid ${
-                    isHovered || isActive ? 'text-bone' : 'text-bone/75 hover:text-bone'
-                  }`}
-                >
-                  {isHovered && (
-                    <motion.span
-                      layoutId="nav-hover-bg"
-                      transition={{duration: 0.18, ease: [0.16, 1, 0.3, 1]}}
-                      className="absolute inset-0 rounded-lg bg-acid/25 ring-1 ring-acid/40"
-                    />
-                  )}
-                  {(isHovered || (!hoveredHref && isActive)) && (
-                    <motion.span
-                      layoutId="nav-hover-underline"
-                      transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                      className="absolute right-3.5 bottom-1 left-3.5 h-[2px] rounded-full bg-acid"
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
-                </a>
-              );
-            })}
-          </nav>
-
-          <AnimatePresence>
-            {hoveredTab && (
-              <motion.div
-                key={hoveredTab.href}
-                initial={{opacity: 0, y: 6}}
-                animate={{opacity: 1, y: 0}}
-                exit={{opacity: 0, y: 4}}
-                transition={{duration: 0.16, ease: [0.16, 1, 0.3, 1]}}
-                className="absolute top-full right-0 z-50 w-[380px] pt-2.5"
-              >
-                <div className="rounded-2xl border border-acid/40 bg-clay-surface p-5 shadow-2xl">
-                  <div className="flex items-center justify-between gap-2 border-b border-bone/10 pb-3">
-                    <span className="font-display text-sm font-bold text-acid">
-                      {hoveredTab.label}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection(hoveredTab.href)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-bone/80 transition-colors hover:text-acid cursor-pointer"
-                    >
-                      View section
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
-
-                  <p className="mt-3 text-xs leading-relaxed text-bone/75">
-                    {hoveredTab.summary}
-                  </p>
-
-                  <div className="mt-3.5 space-y-2">
-                    {hoveredTab.items.map((item) => (
-                      <button
-                        key={item.title}
-                        type="button"
-                        onClick={() => scrollToSection(hoveredTab.href)}
-                        className="flex w-full items-baseline justify-between gap-3 rounded-lg border border-bone/5 bg-clay-raised px-3 py-2 text-left transition-colors duration-150 hover:border-acid/50 hover:bg-clay-raised cursor-pointer"
-                      >
-                        <span className="truncate text-xs font-semibold text-bone">
-                          {item.title}
-                        </span>
-                        <span className="shrink-0 font-mono text-[11px] text-acid">
-                          {item.meta}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
+        <nav aria-label="Primary navigation" className="hidden items-center gap-6 text-xs md:flex">
+          {links.map(({label, href}) => (
+            <a key={href} href={href} className="hover:underline underline-offset-4">{label}</a>
+          ))}
+        </nav>
+        <a href="#contact" onClick={() => setOpen(false)} className="ml-auto inline-flex min-h-10 items-center gap-1 whitespace-nowrap text-xs underline underline-offset-4">
+          Get in touch <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
         <button
           type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-bone/15 text-bone transition-colors hover:border-acid md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid"
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          aria-label={open ? 'Close navigation' : 'Open navigation'}
+          onClick={() => setOpen(!open)}
+          className="grid size-10 shrink-0 place-items-center md:hidden"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className={open ? 'absolute inset-x-0 top-full grid border-b border-foreground/15 bg-surface px-6 py-2 md:hidden' : 'hidden'}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setOpen(false);
+          }}
+        >
+          {links.map(({label, href}) => (
+            <a key={href} href={href} onClick={() => setOpen(false)} className="py-3 text-sm">{label}</a>
+          ))}
+        </nav>
       </div>
-
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{opacity: 0, y: -8}}
-            animate={{opacity: 1, y: 0}}
-            exit={{opacity: 0, y: -8}}
-            transition={{duration: 0.18, ease: [0.16, 1, 0.3, 1]}}
-            className="border-t border-bone/10 bg-clay-deep px-6 py-4 md:hidden"
-          >
-            <nav className="flex flex-col gap-3" aria-label="Mobile Navigation">
-              {navTabs.map((tab) => (
-                <a
-                  key={tab.href}
-                  href={tab.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(tab.href);
-                  }}
-                  className="py-2 text-base font-medium text-bone/90 hover:text-acid transition-colors whitespace-nowrap"
-                >
-                  {tab.label}
-                </a>
-              ))}
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 }

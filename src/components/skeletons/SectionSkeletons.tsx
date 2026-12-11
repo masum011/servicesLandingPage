@@ -36,7 +36,7 @@ export function HeroSectionSkeleton() {
     <section
       aria-busy="true"
       aria-label="Loading hero section"
-      className="mx-auto max-w-6xl px-6 pt-12 pb-16 lg:pt-16 lg:pb-20"
+      className="content-shell pt-12 pb-16 lg:pt-16 lg:pb-20"
     >
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
         <div className="space-y-5 lg:col-span-6">
@@ -53,8 +53,8 @@ export function HeroSectionSkeleton() {
         </div>
 
         <div className="lg:col-span-6">
-          <div className="overflow-hidden rounded-2xl border border-bone/10 bg-clay-deep">
-            <div className="flex items-center justify-between border-b border-bone/10 px-5 py-3.5">
+          <div className="overflow-hidden rounded-2xl border border-foreground/10 bg-inset">
+            <div className="flex items-center justify-between border-b border-foreground/10 px-5 py-3.5">
               <div className="flex items-center gap-2">
                 <SkeletonBox className="h-3 w-3 rounded-full" />
                 <SkeletonBox className="h-3 w-3 rounded-full" />
@@ -75,11 +75,11 @@ export function HeroSectionSkeleton() {
         </div>
       </div>
 
-      <div className="mt-12 grid grid-cols-2 gap-4 rounded-2xl border border-bone/10 bg-clay-surface p-6 sm:grid-cols-4">
+      <div className="mt-12 grid grid-cols-2 gap-4 rounded-2xl border border-foreground/10 bg-surface p-6 sm:grid-cols-4">
         {Array.from({length: 4}).map((_, idx) => (
           <div
             key={idx}
-            className={`space-y-2 ${idx !== 0 ? 'sm:border-l sm:border-bone/10 sm:pl-6' : ''}`}
+            className={`space-y-2 ${idx !== 0 ? 'sm:border-l sm:border-foreground/10 sm:pl-6' : ''}`}
           >
             <SkeletonBox className="h-8 w-28" />
             <SkeletonBox className="h-3.5 w-36" />
@@ -103,7 +103,7 @@ export function ServiceCardSkeleton({featured = false}: {featured?: boolean}) {
         <HeadingSkeleton variant="card" className="mt-5 w-3/4" />
         <TextSkeleton lines={2} size="sm" lastLineWidth="w-5/6" className="mt-3" />
       </div>
-      <div className="mt-5 border-t border-bone/10 pt-4">
+      <div className="mt-5 border-t border-foreground/10 pt-4">
         <SkeletonBox className="h-3 w-4/5" />
       </div>
     </CardSkeleton>
@@ -114,10 +114,10 @@ export function ProjectCardSkeleton() {
   return (
     <div
       aria-hidden="true"
-      className="flex flex-col justify-between overflow-hidden rounded-2xl border border-bone/10 bg-clay-surface"
+      className="flex flex-col justify-between overflow-hidden rounded-2xl border border-foreground/10 bg-surface"
     >
       <div>
-        <ImageSkeleton aspectClass="aspect-[4/3]" className="border-b border-bone/10" />
+        <ImageSkeleton aspectClass="aspect-[4/3]" className="border-b border-foreground/10" />
         <div className="p-6 sm:p-7">
           <div className="flex items-center justify-between">
             <SkeletonBox className="h-3 w-36" />
@@ -125,7 +125,7 @@ export function ProjectCardSkeleton() {
           </div>
           <HeadingSkeleton variant="card" className="mt-3 w-4/5" />
           <TextSkeleton lines={2} size="sm" lastLineWidth="w-11/12" className="mt-3" />
-          <div className="mt-4 space-y-2 border-t border-bone/10 pt-4">
+          <div className="mt-4 space-y-2 border-t border-foreground/10 pt-4">
             <SkeletonBox className="h-3 w-5/6" />
             <SkeletonBox className="h-3 w-4/5" />
             <SkeletonBox className="h-3 w-3/4" />
@@ -135,7 +135,7 @@ export function ProjectCardSkeleton() {
 
       <div className="px-6 pb-6 sm:px-7 sm:pb-7">
         <SkeletonBox className="h-3 w-3/4" />
-        <div className="mt-4 flex items-center justify-between border-t border-bone/10 pt-4">
+        <div className="mt-4 flex items-center justify-between border-t border-foreground/10 pt-4">
           <div className="flex items-center gap-3">
             <ButtonSkeleton size="sm" widthClass="w-24" />
             <ButtonSkeleton size="sm" widthClass="w-20" />
@@ -152,7 +152,7 @@ export function TechStackCardSkeleton() {
     <CardSkeleton className="p-7">
       <HeadingSkeleton variant="card" className="w-1/2" />
       <TextSkeleton lines={2} size="sm" lastLineWidth="w-4/5" className="mt-2.5" />
-      <div className="mt-6 divide-y divide-bone/10 border-t border-bone/10">
+      <div className="mt-6 divide-y divide-foreground/10 border-t border-foreground/10">
         {Array.from({length: 4}).map((_, idx) => (
           <div key={idx} className="space-y-2 py-3.5">
             <div className="flex items-center justify-between">
@@ -177,7 +177,7 @@ export function ExperienceCardSkeleton() {
       <HeadingSkeleton variant="card" className="mt-3 w-2/3" />
       <SkeletonBox className="mt-2.5 h-3.5 w-3/4" />
       <TextSkeleton lines={2} size="sm" lastLineWidth="w-5/6" className="mt-3.5" />
-      <div className="mt-4 space-y-2 border-t border-bone/10 pt-4">
+      <div className="mt-4 space-y-2 border-t border-foreground/10 pt-4">
         <SkeletonBox className="h-3 w-full" />
         <SkeletonBox className="h-3 w-11/12" />
         <SkeletonBox className="h-3 w-4/5" />
@@ -191,9 +191,9 @@ export function CodeArraySkeleton({rows = 12}: {rows?: number}) {
   return (
     <div
       aria-hidden="true"
-      className="overflow-hidden rounded-2xl border border-bone/10 bg-clay-deep"
+      className="overflow-hidden rounded-2xl border border-foreground/10 bg-inset"
     >
-      <div className="flex items-center justify-between border-b border-bone/10 bg-clay-surface px-5 py-3">
+      <div className="flex items-center justify-between border-b border-foreground/10 bg-surface px-5 py-3">
         <div className="flex items-center gap-3">
           <SkeletonBox className="h-3.5 w-36" />
           <SkeletonBox className="h-3.5 w-16" />
@@ -239,7 +239,7 @@ export function TestimonialCardSkeleton() {
   return (
     <CardSkeleton className="flex flex-col justify-between p-6">
       <TextSkeleton lines={3} size="sm" lastLineWidth="w-3/4" />
-      <div className="mt-5 flex items-center gap-3 border-t border-bone/10 pt-4">
+      <div className="mt-5 flex items-center gap-3 border-t border-foreground/10 pt-4">
         <SkeletonBox className="h-10 w-10 shrink-0 rounded-full" />
         <div className="w-full space-y-1.5">
           <SkeletonBox className="h-3.5 w-32" />

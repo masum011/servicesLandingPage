@@ -3,7 +3,6 @@ import {AnimatePresence, motion} from 'motion/react';
 import {techStackCategories} from '../data/portfolioData';
 import {useAsyncLoad} from '../hooks/useAsyncLoad';
 import {CodeArrayViewer} from './CodeArrayViewer';
-import {HighlightText} from './HighlightText';
 import {CodeArraySkeleton, TechStackCardSkeleton} from './skeletons/SectionSkeletons';
 
 export function TechStackSection() {
@@ -11,21 +10,14 @@ export function TechStackSection() {
   const isLoading = useAsyncLoad(showCodeArray ? 'code' : 'matrix', 220, true);
 
   return (
-    <section id="tech-stack" className="mx-auto max-w-6xl px-6 py-20">
+    <section id="tech-stack" className="content-shell py-14 lg:py-20">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
-          <p className="text-sm font-medium text-acid">04. Technology Stack</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-bone sm:text-4xl [text-wrap:balance]">
-            Modern stack across{' '}
-            <HighlightText variant="marker">frontend, backend &amp; VPS</HighlightText>
-          </h2>
-          <p className="mt-3 text-base text-bone/75">
-            Proven technologies chosen for speed, security, maintainability, and cost-effective hosting.
-          </p>
+          <h2 className="mt-2 text-[clamp(2rem,4.5vw,3.5rem)] font-normal leading-[1.05] tracking-[-0.045em] text-foreground [text-wrap:balance]">Tools and technologies</h2>
         </div>
 
         <div
-          className="inline-flex w-fit items-center gap-1 rounded-lg border border-bone/10 bg-clay-surface p-1"
+          className="inline-flex w-fit items-center gap-1 rounded-lg border border-foreground/10 bg-surface p-1"
           role="tablist"
           aria-label="Tech stack view mode"
         >
@@ -35,14 +27,14 @@ export function TechStackSection() {
             aria-selected={!showCodeArray}
             onClick={() => setShowCodeArray(false)}
             className={`relative rounded-md px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-              !showCodeArray ? 'text-ink' : 'text-bone/65 hover:text-bone'
+              !showCodeArray ? 'text-on-accent' : 'text-foreground/65 hover:text-foreground'
             }`}
           >
             {!showCodeArray && (
               <motion.span
                 layoutId="stack-view-pill"
                 transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                className="absolute inset-0 rounded-md bg-acid"
+                className="absolute inset-0 rounded-md bg-accent"
               />
             )}
             <span className="relative z-10">Matrix View</span>
@@ -53,14 +45,14 @@ export function TechStackSection() {
             aria-selected={showCodeArray}
             onClick={() => setShowCodeArray(true)}
             className={`relative rounded-md px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-              showCodeArray ? 'text-ink' : 'text-bone/65 hover:text-bone'
+              showCodeArray ? 'text-on-accent' : 'text-foreground/65 hover:text-foreground'
             }`}
           >
             {showCodeArray && (
               <motion.span
                 layoutId="stack-view-pill"
                 transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                className="absolute inset-0 rounded-md bg-acid"
+                className="absolute inset-0 rounded-md bg-accent"
               />
             )}
             <span className="relative z-10">Array Code</span>
@@ -100,22 +92,22 @@ export function TechStackSection() {
             {techStackCategories.map((category) => (
               <div
                 key={category.id}
-                className="flex flex-col justify-between rounded-2xl border border-bone/10 bg-clay-surface p-7"
+                className="flex flex-col justify-between border-t border-foreground/15 px-1 py-6"
               >
                 <div>
-                  <h3 className="text-xl font-bold text-bone">{category.domain}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-bone/70">{category.summary}</p>
+                  <h3 className="text-xl font-medium tracking-tight text-foreground">{category.domain}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground/70">{category.summary}</p>
 
-                  <div className="mt-6 divide-y divide-bone/10 border-t border-bone/10">
+                  <div className="mt-6 divide-y divide-foreground/10 border-t border-foreground/10">
                     {category.tools.map((tool) => (
                       <div key={tool.name} className="py-3.5">
                         <div className="flex items-baseline justify-between gap-2">
-                          <span className="font-semibold text-bone">{tool.name}</span>
-                          <span className="font-mono text-xs text-acid tabular-nums">
+                          <span className="font-semibold text-foreground">{tool.name}</span>
+                          <span className="font-mono text-xs text-accent tabular-nums">
                             {tool.version}
                           </span>
                         </div>
-                        <p className="mt-1 text-xs text-bone/65">{tool.focus}</p>
+                        <p className="mt-1 text-xs text-foreground/65">{tool.focus}</p>
                       </div>
                     ))}
                   </div>

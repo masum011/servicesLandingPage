@@ -29,7 +29,7 @@ const structuredData = {
       '@id': `${url}#website`,
       url,
       name: developerProfile.name,
-      alternateName: ['TechCare Portfolio', 'MDev'],
+      alternateName: 'MDev',
       inLanguage: 'en-IN',
       publisher: {'@id': businessId},
     },
@@ -39,7 +39,6 @@ const structuredData = {
       name: developerProfile.name,
       url,
       founder: {'@id': personId},
-      logo: new URL('/assets/brand/techcare-icon-512.png', url).href,
       telephone: developerProfile.phone.replaceAll(' ', ''),
       email: developerProfile.email,
       address: {

@@ -198,34 +198,34 @@ export function SectionMarquee() {
   return (
     <section
       aria-label="Core Technologies"
-      className="relative border-t border-bone/10 bg-clay py-14"
+      className="relative border-t border-foreground/10 bg-canvas py-14"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="content-shell">
         <div className="flex items-center justify-center">
-          <span className="h-px w-20 bg-gradient-to-r from-transparent to-acid/70 sm:w-28" />
-          <h2 className="rounded-lg border border-acid/35 bg-clay-raised px-6 py-2 font-display text-lg font-semibold tracking-tight text-bone">
+          <span className="h-px w-20 bg-gradient-to-r from-transparent to-accent/70 sm:w-28" />
+          <h2 className="rounded-lg border border-accent/35 bg-raised px-6 py-2 font-display text-lg font-semibold tracking-tight text-foreground">
             Core Stack
           </h2>
-          <span className="h-px w-20 bg-gradient-to-l from-transparent to-acid/70 sm:w-28" />
+          <span className="h-px w-20 bg-gradient-to-l from-transparent to-accent/70 sm:w-28" />
         </div>
       </div>
 
       <div tabIndex={0} aria-label="Scrolling technologies. Focus to pause." className="group relative mt-10 overflow-hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-clay to-transparent sm:w-28" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-clay to-transparent sm:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-canvas to-transparent sm:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-canvas to-transparent sm:w-28" />
 
-        <div className="flex w-max animate-marquee items-center gap-5 px-4 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center">
+        <div className="flex w-max animate-marquee grayscale items-center gap-5 px-4 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center">
           {[...skillCards, ...skillCards].map((skill, index) => (
             <motion.div
               key={`${skill.name}-${index}`}
               aria-hidden={index >= skillCards.length ? true : undefined}
               whileHover={{y: -4}}
               transition={{duration: 0.16, ease: [0.16, 1, 0.3, 1]}}
-              className="relative flex h-32 w-36 shrink-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border border-bone/10 bg-clay-surface px-4 transition-colors duration-150 hover:border-acid motion-reduce:aria-hidden:hidden"
+              className="relative flex h-32 w-36 shrink-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border border-foreground/10 bg-surface px-4 transition-colors duration-150 hover:border-accent motion-reduce:aria-hidden:hidden"
             >
-              <div className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-acid/60 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
               <div className="flex h-10 w-10 items-center justify-center">{skill.icon}</div>
-              <span className="text-center text-sm font-medium text-bone whitespace-nowrap">
+              <span className="text-center text-sm font-medium text-foreground whitespace-nowrap">
                 {skill.name}
               </span>
             </motion.div>

@@ -86,16 +86,16 @@ function highlightCodeLine(line: string) {
     return (
       <>
         <span>{leading}</span>
-        <span className="text-acid">{key}</span>
-        <span className="text-bone/50">{colon}</span>
-        <span className="text-bone">{rest}</span>
+        <span className="text-accent">{key}</span>
+        <span className="text-foreground/50">{colon}</span>
+        <span className="text-foreground">{rest}</span>
       </>
     );
   }
   if (line.trim().startsWith("'") || line.trim().startsWith('"')) {
-    return <span className="text-bone/95">{line}</span>;
+    return <span className="text-foreground/95">{line}</span>;
   }
-  return <span className="text-bone/65">{line}</span>;
+  return <span className="text-foreground/65">{line}</span>;
 }
 
 export function CodeArrayViewer<T extends CodeObjectItem>({
@@ -137,14 +137,14 @@ export function CodeArrayViewer<T extends CodeObjectItem>({
   let runningLine = 2;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-acid/30 bg-clay-deep">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-bone/10 bg-clay-surface px-5 py-3">
+    <div className="overflow-hidden rounded-2xl border border-accent/30 bg-inset">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground/10 bg-surface px-5 py-3">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-xs font-semibold text-acid">{fileName}</span>
-          <span className="text-bone/30" aria-hidden="true">
+          <span className="font-mono text-xs font-semibold text-accent">{fileName}</span>
+          <span className="text-foreground/30" aria-hidden="true">
             ·
           </span>
-          <span className="font-mono text-xs text-bone/70 tabular-nums">
+          <span className="font-mono text-xs text-foreground/70 tabular-nums">
             {items.length} {items.length === 1 ? 'object' : 'objects'}
           </span>
         </div>
@@ -152,11 +152,11 @@ export function CodeArrayViewer<T extends CodeObjectItem>({
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-bone/15 bg-clay-raised px-3 font-mono text-xs font-medium text-bone transition-colors duration-150 hover:border-acid hover:text-acid whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-foreground/15 bg-raised px-3 font-mono text-xs font-medium text-foreground transition-colors duration-150 hover:border-accent hover:text-accent whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           {copied ? (
             <>
-              <Check className="h-3.5 w-3.5 text-acid" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               Copied TS
             </>
           ) : (
@@ -170,13 +170,13 @@ export function CodeArrayViewer<T extends CodeObjectItem>({
 
       <div className="overflow-x-auto p-4 font-mono text-[12.5px] leading-relaxed sm:p-5">
         <div className="flex items-baseline gap-4 px-2 py-0.5">
-          <span className="w-6 shrink-0 select-none text-right text-bone/35 tabular-nums">1</span>
+          <span className="w-6 shrink-0 select-none text-right text-foreground/35 tabular-nums">1</span>
           <div className="whitespace-pre">
-            <span className="text-acid">export const</span>{' '}
-            <span className="font-semibold text-bone">{variableName}</span>
-            <span className="text-bone/55">: </span>
-            <span className="text-acid">{typeName}[]</span>{' '}
-            <span className="text-bone/55">= [</span>
+            <span className="text-accent">export const</span>{' '}
+            <span className="font-semibold text-foreground">{variableName}</span>
+            <span className="text-foreground/55">: </span>
+            <span className="text-accent">{typeName}[]</span>{' '}
+            <span className="text-foreground/55">= [</span>
           </div>
         </div>
 
@@ -209,13 +209,13 @@ export function CodeArrayViewer<T extends CodeObjectItem>({
                 onSelectItem ? 'cursor-pointer' : ''
               } ${
                 isSelected
-                  ? 'bg-acid/20 ring-1 ring-acid/60'
-                  : 'hover:bg-bone/[0.04]'
+                  ? 'bg-accent/20 ring-1 ring-accent/60'
+                  : 'hover:bg-foreground/[0.04]'
               }`}
             >
               {isCollapsed ? (
                 <div className="flex items-center gap-4 px-2 py-1">
-                  <span className="w-6 shrink-0 select-none text-right text-bone/35 tabular-nums">
+                  <span className="w-6 shrink-0 select-none text-right text-foreground/35 tabular-nums">
                     {headerLineNumber}
                   </span>
                   <button
@@ -224,15 +224,15 @@ export function CodeArrayViewer<T extends CodeObjectItem>({
                       e.stopPropagation();
                       toggleCollapse(item.id);
                     }}
-                    className="inline-flex items-center gap-1.5 text-left text-bone/80 hover:text-acid cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-left text-foreground/80 hover:text-accent cursor-pointer"
                     aria-label={`Expand ${previewLabel}`}
                   >
-                    <ChevronRight className="h-3.5 w-3.5 text-acid" aria-hidden="true" />
-                    <span className="text-bone/55">{'  {'}</span>
-                    <span className="text-acid">id:</span>
-                    <span className="text-bone">'{item.id}'</span>
-                    <span className="text-bone/45">... {previewLabel}</span>
-                    <span className="text-bone/55">{`}${trailingComma}`}</span>
+                    <ChevronRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    <span className="text-foreground/55">{'  {'}</span>
+                    <span className="text-accent">id:</span>
+                    <span className="text-foreground">'{item.id}'</span>
+                    <span className="text-foreground/45">... {previewLabel}</span>
+                    <span className="text-foreground/55">{`}${trailingComma}`}</span>
                   </button>
                 </div>
               ) : (
@@ -245,7 +245,7 @@ export function CodeArrayViewer<T extends CodeObjectItem>({
                         : `  ${lineText}`;
                     return (
                       <div key={lineIdx} className="flex items-baseline gap-4 px-2">
-                        <span className="w-6 shrink-0 select-none text-right text-bone/35 tabular-nums">
+                        <span className="w-6 shrink-0 select-none text-right text-foreground/35 tabular-nums">
                           {lineNumber}
                         </span>
                         <div className="flex flex-1 items-center justify-between gap-2 whitespace-pre">
@@ -257,7 +257,7 @@ export function CodeArrayViewer<T extends CodeObjectItem>({
                                 e.stopPropagation();
                                 toggleCollapse(item.id);
                               }}
-                              className="inline-flex items-center gap-1 text-[11px] text-bone/45 opacity-0 transition-opacity group-hover:opacity-100 hover:text-acid focus-visible:opacity-100 cursor-pointer"
+                              className="inline-flex items-center gap-1 text-[11px] text-foreground/45 opacity-0 transition-opacity group-hover:opacity-100 hover:text-accent focus-visible:opacity-100 cursor-pointer"
                               aria-label={`Collapse ${previewLabel}`}
                             >
                               <ChevronDown className="h-3 w-3" aria-hidden="true" />
@@ -275,10 +275,10 @@ export function CodeArrayViewer<T extends CodeObjectItem>({
         })}
 
         <div className="flex items-baseline gap-4 px-2 py-0.5">
-          <span className="w-6 shrink-0 select-none text-right text-bone/35 tabular-nums">
+          <span className="w-6 shrink-0 select-none text-right text-foreground/35 tabular-nums">
             {runningLine}
           </span>
-          <span className="text-bone/55">];</span>
+          <span className="text-foreground/55">];</span>
         </div>
       </div>
     </div>

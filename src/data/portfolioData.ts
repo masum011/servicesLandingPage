@@ -1,3 +1,8 @@
+import fintechImage from '../assets/images/project_fintech_ledger_1795268346030.jpg';
+import commerceImage from '../assets/images/project_edge_commerce_1795268346471.jpg';
+import canvasImage from '../assets/images/project_realtime_canvas_1795268345978.jpg';
+import workflowImage from '../assets/images/project_workflow_cli_1795268346413.jpg';
+
 export interface ExperienceItem {
   id: string;
   role: string;
@@ -425,7 +430,7 @@ export const projects: ProjectItem[] = [
       throughput: '4 RBAC Roles',
       uptime: 'yenopay.com',
     },
-    image: '/src/assets/images/project_fintech_ledger_1795268346030.jpg',
+    image: fintechImage,
     liveUrl: 'https://yenopay.com',
     repoUrl: 'https://github.com/masum011',
     featured: true,
@@ -452,7 +457,7 @@ export const projects: ProjectItem[] = [
       throughput: 'Supabase',
       uptime: 'jeevanamrutham.com',
     },
-    image: '/src/assets/images/project_edge_commerce_1795268346471.jpg',
+    image: commerceImage,
     liveUrl: 'https://jeevanamrutham.com',
     repoUrl: 'https://github.com/masum011',
     featured: true,
@@ -479,7 +484,7 @@ export const projects: ProjectItem[] = [
       throughput: 'Responsive',
       uptime: 'apnatea.com',
     },
-    image: '/src/assets/images/project_realtime_canvas_1795268345978.jpg',
+    image: canvasImage,
     liveUrl: 'https://apnatea.com',
     repoUrl: 'https://github.com/masum011',
   },
@@ -505,7 +510,7 @@ export const projects: ProjectItem[] = [
       throughput: 'Cross-Tab',
       uptime: 'Offline PWA',
     },
-    image: '/src/assets/images/project_workflow_cli_1795268346413.jpg',
+    image: workflowImage,
     liveUrl: 'https://masumdev.in',
     repoUrl: 'https://github.com/masum011',
   },

@@ -3,33 +3,25 @@ import {AnimatePresence, motion} from 'motion/react';
 import {experiences, type ExperienceItem} from '../data/portfolioData';
 import {useAsyncLoad} from '../hooks/useAsyncLoad';
 import {CodeArrayViewer} from './CodeArrayViewer';
-import {HighlightText} from './HighlightText';
 import {CodeArraySkeleton, ExperienceCardSkeleton} from './skeletons/SectionSkeletons';
 
 type ExperienceViewMode = 'split' | 'visual' | 'code';
 
 export function ExperienceSection() {
-  const [viewMode, setViewMode] = useState<ExperienceViewMode>('split');
+  const [viewMode, setViewMode] = useState<ExperienceViewMode>('visual');
   const [selectedExpId, setSelectedExpId] = useState<string>(experiences[0].id);
   const isLoading = useAsyncLoad(viewMode, 220, true);
 
   return (
-    <section id="experience" className="mx-auto max-w-6xl px-6 py-20">
+    <section id="experience" className="content-shell py-20 lg:py-24">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
-          <p className="text-sm font-medium text-acid">05. Engineering Background</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-bone sm:text-4xl [text-wrap:balance]">
-            3 years of{' '}
-            <HighlightText variant="marker">production</HighlightText>{' '}
-            delivery experience
-          </h2>
-          <p className="mt-3 text-base text-bone/75">
-            Backed by hands-on client consulting and product team delivery—inspectable as visual cards or live TypeScript object data.
-          </p>
+          <h2 className="text-4xl font-normal tracking-tight sm:text-5xl">Experience</h2>
+          <p className="mt-2 text-sm text-muted">3 years delivering production software.</p>
         </div>
 
         <div
-          className="inline-flex w-fit items-center gap-1 rounded-lg border border-bone/10 bg-clay-surface p-1"
+          className="inline-flex w-fit items-center gap-1 rounded-lg border border-foreground/10 bg-surface p-1"
           role="tablist"
           aria-label="Experience view mode"
         >
@@ -48,15 +40,15 @@ export function ExperienceSection() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setViewMode(tab.id)}
-                className={`relative rounded-md px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid ${
-                  active ? 'text-ink' : 'text-bone/65 hover:text-bone'
+                className={`relative rounded-md px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  active ? 'text-on-accent' : 'text-foreground/65 hover:text-foreground'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="exp-view-pill"
                     transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                    className="absolute inset-0 rounded-md bg-acid"
+                    className="absolute inset-0 rounded-md bg-accent"
                   />
                 )}
                 <span className="relative z-10">{tab.label}</span>
@@ -80,8 +72,8 @@ export function ExperienceSection() {
           >
             {viewMode !== 'code' && (
               <div
-                className={`flex flex-col gap-5 ${
-                  viewMode === 'split' ? 'lg:col-span-6' : 'grid grid-cols-1 lg:grid-cols-2'
+                className={`flex flex-col ${
+                  viewMode === 'split' ? 'lg:col-span-6' : 'w-full'
                 }`}
               >
                 {experiences.map((exp) => (
@@ -108,54 +100,36 @@ export function ExperienceSection() {
           >
             {viewMode !== 'code' && (
               <div
-                className={`flex flex-col gap-5 ${
-                  viewMode === 'split' ? 'lg:col-span-6' : 'grid grid-cols-1 lg:grid-cols-2'
+                className={`flex flex-col ${
+                  viewMode === 'split' ? 'lg:col-span-6' : 'w-full'
                 }`}
               >
                 {experiences.map((exp: ExperienceItem) => {
-                  const isSelected = selectedExpId === exp.id;
                   return (
-                    <motion.article
+                    <details
                       key={exp.id}
-                      layout="position"
-                      onClick={() => setSelectedExpId(exp.id)}
-                      className={`cursor-pointer rounded-2xl border p-6 transition-colors duration-150 ${
-                        isSelected
-                          ? 'border-acid bg-clay-surface'
-                          : 'border-bone/10 bg-clay-surface hover:border-bone/25'
-                      }`}
+                      className="group border-t border-foreground/15 px-1 open:bg-surface sm:px-4"
+                      onToggle={(event) => {
+                        if (event.currentTarget.open) setSelectedExpId(exp.id);
+                      }}
                     >
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs text-bone/65">
+                      <summary className="grid cursor-pointer list-none items-center gap-2 py-5 sm:grid-cols-[1.15fr_1fr_auto] [&::-webkit-details-marker]:hidden">
                         <span>
-                          {exp.company} · {exp.location}
+                          <span className="block font-medium">{exp.role}</span>
+                          <span className="mt-1 block text-xs text-muted">{exp.company}</span>
                         </span>
-                        <span className="font-mono text-acid tabular-nums">{exp.period}</span>
+                        <span className="text-xs text-muted">{exp.period}</span>
+                        <span aria-hidden="true" className="text-lg leading-none"><span className="group-open:hidden">+</span><span className="hidden group-open:inline">&minus;</span></span>
+                      </summary>
+                      <div className="pb-5 text-sm leading-relaxed text-muted">
+                        <p>{exp.summary}</p>
+                        <p className="mt-2 font-medium text-foreground">{exp.impactMetric}</p>
+                        <ul className="mt-3 list-disc space-y-1 pl-4">
+                          {exp.highlights.map((item) => <li key={item}>{item}</li>)}
+                        </ul>
+                        <p className="mt-3 text-xs">{exp.stack.join(' / ')}</p>
                       </div>
-
-                      <h3 className="mt-2.5 text-xl font-bold text-bone">{exp.role}</h3>
-
-                      <p className="mt-2 text-sm font-semibold text-acid">
-                        {exp.impactMetric}
-                      </p>
-
-                      <p className="mt-3 text-sm leading-relaxed text-bone/80">{exp.summary}</p>
-
-                      <ul className="mt-4 space-y-2 border-t border-bone/10 pt-4 text-sm text-bone/80">
-                        {exp.highlights.map((bullet, idx) => (
-                          <li key={idx} className="flex items-start gap-2.5">
-                            <span
-                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-acid"
-                              aria-hidden="true"
-                            />
-                            <span>{bullet}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <p className="mt-5 font-mono text-xs text-bone/65">
-                        {exp.stack.join(' · ')}
-                      </p>
-                    </motion.article>
+                    </details>
                   );
                 })}
               </div>

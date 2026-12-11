@@ -59,15 +59,15 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
             exit={{opacity: 0, scale: 0.97, y: 12}}
             transition={{duration: 0.22, ease: [0.16, 1, 0.3, 1]}}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-acid/40 bg-clay-deep p-6 sm:p-8"
+            className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-accent/40 bg-inset p-6 sm:p-8"
           >
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-bone/10 pb-5">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-foreground/10 pb-5">
               <div>
-                <p className="text-xs font-medium text-acid">Curriculum Vitae</p>
-                <h3 id="resume-modal-title" className="mt-1 text-2xl font-bold text-bone">
+                <p className="text-xs font-medium text-accent">Curriculum Vitae</p>
+                <h3 id="resume-modal-title" className="mt-1 text-2xl font-bold text-foreground">
                   {developerProfile.name}
                 </h3>
-                <p className="mt-1 text-xs text-bone/70 sm:text-sm">
+                <p className="mt-1 text-xs text-foreground/70 sm:text-sm">
                   {developerProfile.role} · {developerProfile.location} · {developerProfile.phone} ·{' '}
                   {developerProfile.email}
                 </p>
@@ -75,7 +75,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
 
               <div className="flex items-center gap-3">
                 <div
-                  className="inline-flex items-center gap-1 rounded-lg border border-bone/10 bg-clay-raised p-1"
+                  className="inline-flex items-center gap-1 rounded-lg border border-foreground/10 bg-raised p-1"
                   role="tablist"
                   aria-label="CV view format"
                 >
@@ -86,8 +86,8 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                     onClick={() => setActiveTab('summary')}
                     className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       activeTab === 'summary'
-                        ? 'bg-acid text-ink'
-                        : 'text-bone/70 hover:text-bone'
+                        ? 'bg-accent text-on-accent'
+                        : 'text-foreground/70 hover:text-foreground'
                     }`}
                   >
                     Structured CV
@@ -99,8 +99,8 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                     onClick={() => setActiveTab('sheet')}
                     className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       activeTab === 'sheet'
-                        ? 'bg-acid text-ink'
-                        : 'text-bone/70 hover:text-bone'
+                        ? 'bg-accent text-on-accent'
+                        : 'text-foreground/70 hover:text-foreground'
                     }`}
                   >
                     <FileText className="h-3.5 w-3.5" aria-hidden="true" />
@@ -111,7 +111,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-bone/15 bg-clay-raised text-bone transition-colors hover:border-acid hover:text-acid cursor-pointer"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-foreground/15 bg-raised text-foreground transition-colors hover:border-accent hover:text-accent cursor-pointer"
                   aria-label="Close resume preview"
                 >
                   <X className="h-5 w-5" />
@@ -133,7 +133,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                         {Array.from({length: 3}).map((_, idx) => (
                           <div
                             key={idx}
-                            className="space-y-2 rounded-xl border border-bone/10 bg-clay-surface p-3.5"
+                            className="space-y-2 rounded-xl border border-foreground/10 bg-surface p-3.5"
                           >
                             <SkeletonBox className="h-3.5 w-24" />
                             <TextSkeleton lines={2} size="xs" lastLineWidth="w-3/4" />
@@ -146,7 +146,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                       {Array.from({length: 2}).map((_, idx) => (
                         <div
                           key={idx}
-                          className="space-y-2.5 rounded-xl border border-bone/10 bg-clay-surface p-4"
+                          className="space-y-2.5 rounded-xl border border-foreground/10 bg-surface p-4"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <SkeletonBox className="h-4 w-64" />
@@ -159,7 +159,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                   </div>
                 ) : (
                   <div
-                    className="mx-auto max-w-3xl rounded-xl bg-bone p-8 shadow-lg"
+                    className="mx-auto max-w-3xl rounded-xl bg-canvas p-8 shadow-lg"
                     aria-hidden="true"
                   >
                     <div className="flex flex-col items-center space-y-2 border-b border-slate-300 pb-4">
@@ -182,26 +182,26 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
               ) : activeTab === 'summary' ? (
                 <div className="space-y-6">
                   <div>
-                    <h4 className="text-xs font-semibold tracking-wide text-acid">
+                    <h4 className="text-xs font-semibold tracking-wide text-accent">
                       Professional Summary
                     </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-bone/85">
+                    <p className="mt-2 text-sm leading-relaxed text-foreground/85">
                       {developerProfile.summary}
                     </p>
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-semibold tracking-wide text-acid">
+                    <h4 className="text-xs font-semibold tracking-wide text-accent">
                       Technical Skills
                     </h4>
                     <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
                       {techStackCategories.map((cat) => (
                         <div
                           key={cat.id}
-                          className="rounded-xl border border-bone/10 bg-clay-surface p-3.5"
+                          className="rounded-xl border border-foreground/10 bg-surface p-3.5"
                         >
-                          <p className="text-xs font-bold text-bone">{cat.domain}</p>
-                          <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-bone/75">
+                          <p className="text-xs font-bold text-foreground">{cat.domain}</p>
+                          <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-foreground/75">
                             {cat.tools.map((t) => t.name).join(' · ')}
                           </p>
                         </div>
@@ -210,26 +210,26 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-semibold tracking-wide text-acid">
+                    <h4 className="text-xs font-semibold tracking-wide text-accent">
                       Work Experience
                     </h4>
                     <div className="mt-3 space-y-3.5">
                       {experiences.map((exp) => (
                         <div
                           key={exp.id}
-                          className="rounded-xl border border-bone/10 bg-clay-surface p-4"
+                          className="rounded-xl border border-foreground/10 bg-surface p-4"
                         >
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
-                            <p className="text-sm font-bold text-bone">
+                            <p className="text-sm font-bold text-foreground">
                               {exp.role} —{' '}
                               <HighlightText variant="accent">{exp.company}</HighlightText>{' '}
-                              <span className="font-normal text-bone/60">({exp.location})</span>
+                              <span className="font-normal text-foreground/60">({exp.location})</span>
                             </p>
-                            <span className="font-mono text-xs text-acid tabular-nums">
+                            <span className="font-mono text-xs text-accent tabular-nums">
                               {exp.period}
                             </span>
                           </div>
-                          <ul className="mt-2.5 space-y-1 text-xs leading-relaxed text-bone/80">
+                          <ul className="mt-2.5 space-y-1 text-xs leading-relaxed text-foreground/80">
                             {exp.highlights.map((h, i) => (
                               <li key={i}>• {h}</li>
                             ))}
@@ -240,20 +240,20 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-semibold tracking-wide text-acid">
+                    <h4 className="text-xs font-semibold tracking-wide text-accent">
                       Projects
                     </h4>
                     <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                       {projects.slice(0, 3).map((proj) => (
                         <div
                           key={proj.id}
-                          className="rounded-xl border border-bone/10 bg-clay-surface p-4"
+                          className="rounded-xl border border-foreground/10 bg-surface p-4"
                         >
-                          <p className="text-sm font-bold text-bone">{proj.title}</p>
-                          <p className="mt-1 text-xs leading-relaxed text-bone/75">
+                          <p className="text-sm font-bold text-foreground">{proj.title}</p>
+                          <p className="mt-1 text-xs leading-relaxed text-foreground/75">
                             {proj.description}
                           </p>
-                          <p className="mt-2 font-mono text-[11px] text-acid">
+                          <p className="mt-2 font-mono text-[11px] text-accent">
                             {proj.stack.join(' · ')}
                           </p>
                         </div>
@@ -262,20 +262,20 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-semibold tracking-wide text-acid">
+                    <h4 className="text-xs font-semibold tracking-wide text-accent">
                       Education
                     </h4>
                     <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                       {education.map((edu) => (
                         <div
                           key={edu.id}
-                          className="rounded-xl border border-bone/10 bg-clay-surface p-3.5"
+                          className="rounded-xl border border-foreground/10 bg-surface p-3.5"
                         >
-                          <p className="text-xs font-bold text-bone">{edu.degree}</p>
-                          <p className="mt-1 text-xs text-bone/75">
+                          <p className="text-xs font-bold text-foreground">{edu.degree}</p>
+                          <p className="mt-1 text-xs text-foreground/75">
                             {edu.institution} · {edu.location}
                           </p>
-                          <p className="mt-1 font-mono text-[11px] text-acid tabular-nums">
+                          <p className="mt-1 font-mono text-[11px] text-accent tabular-nums">
                             {edu.period}
                           </p>
                         </div>
@@ -284,12 +284,12 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                   </div>
                 </div>
               ) : (
-                <div className="mx-auto max-w-3xl rounded-xl bg-bone p-8 text-slate-900 shadow-lg">
+                <div className="mx-auto max-w-3xl rounded-xl bg-canvas p-8 text-slate-900 shadow-lg">
                   <div className="border-b border-slate-300 pb-4 text-center">
                     <h4 className="font-display text-2xl font-bold tracking-tight text-slate-900">
                       MASUM REZA
                     </h4>
-                    <p className="mt-0.5 text-sm font-semibold text-clay-raised">
+                    <p className="mt-0.5 text-sm font-semibold text-raised">
                       {developerProfile.role}
                     </p>
                     <p className="mt-1.5 text-xs text-slate-600">
@@ -299,14 +299,14 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
 
                   <div className="mt-4 space-y-4 text-xs leading-relaxed text-slate-800">
                     <section>
-                      <h5 className="border-b border-slate-300 pb-1 font-bold uppercase tracking-wide text-clay-raised">
+                      <h5 className="border-b border-slate-300 pb-1 font-bold uppercase tracking-wide text-raised">
                         Professional Summary
                       </h5>
                       <p className="mt-1.5">{developerProfile.summary}</p>
                     </section>
 
                     <section>
-                      <h5 className="border-b border-slate-300 pb-1 font-bold uppercase tracking-wide text-clay-raised">
+                      <h5 className="border-b border-slate-300 pb-1 font-bold uppercase tracking-wide text-raised">
                         Work Experience
                       </h5>
                       <div className="mt-2 space-y-3">
@@ -329,7 +329,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                     </section>
 
                     <section>
-                      <h5 className="border-b border-slate-300 pb-1 font-bold uppercase tracking-wide text-clay-raised">
+                      <h5 className="border-b border-slate-300 pb-1 font-bold uppercase tracking-wide text-raised">
                         Projects
                       </h5>
                       <div className="mt-2 space-y-2.5">
@@ -337,7 +337,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                           <div key={proj.id}>
                             <div className="flex items-baseline justify-between font-bold text-slate-900">
                               <span>{proj.title}</span>
-                              <span className="font-mono text-[11px] text-clay-raised">
+                              <span className="font-mono text-[11px] text-raised">
                                 {proj.metrics.uptime}
                               </span>
                             </div>
@@ -349,7 +349,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                     </section>
 
                     <section>
-                      <h5 className="border-b border-slate-300 pb-1 font-bold uppercase tracking-wide text-clay-raised">
+                      <h5 className="border-b border-slate-300 pb-1 font-bold uppercase tracking-wide text-raised">
                         Education
                       </h5>
                       <div className="mt-2 space-y-1.5">
@@ -368,8 +368,8 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
               )}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-bone/10 pt-5">
-              <p className="text-xs text-bone/60">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-foreground/10 pt-5">
+              <p className="text-xs text-foreground/60">
                 {downloadState === 'error'
                   ? 'Browser blocked automatic download — use Print / Save as PDF.'
                   : downloadState === 'done'
@@ -381,7 +381,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-bone/15 px-4 text-xs font-semibold text-bone transition-colors hover:border-acid hover:text-acid cursor-pointer whitespace-nowrap"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-foreground/15 px-4 text-xs font-semibold text-foreground transition-colors hover:border-accent hover:text-accent cursor-pointer whitespace-nowrap"
                 >
                   <Printer className="h-4 w-4" aria-hidden="true" />
                   Print / Save PDF
@@ -390,7 +390,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                   type="button"
                   disabled={downloadState === 'loading'}
                   onClick={handleDownloadPdf}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-acid px-5 text-xs font-semibold text-ink transition-colors hover:bg-acid-soft disabled:opacity-60 cursor-pointer whitespace-nowrap"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-accent px-5 text-xs font-semibold text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60 cursor-pointer whitespace-nowrap"
                 >
                   {downloadState === 'done' ? (
                     <>

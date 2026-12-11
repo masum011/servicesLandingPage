@@ -3,7 +3,7 @@
 ## Publish the production build
 
 1. Run `npm run lint` and `npm run build` with Node.js 22.12 or newer. The build prerenders the React homepage and writes the JSON-LD into `dist/index.html`. Publish the contents of `dist/` to the existing static host.
-2. Serve `https://masumdev.in/` as the preferred homepage. Redirect HTTP and any configured www alias to the HTTPS non-www URL. Serve missing URLs with a 404 status. The homepage, `/robots.txt`, `/sitemap.xml`, and social preview image should each return HTTP 200.
+2. Serve `https://masumdev.in/` as the preferred homepage. Redirect HTTP and any configured www alias to the HTTPS non-www URL. Serve missing URLs with a 404 status. The homepage, `/robots.txt`, and `/sitemap.xml` should each return HTTP 200.
 3. Check the published page source for the Chanchal services, FAQs, canonical link, and JSON-LD. Confirm any host-level `X-Robots-Tag` permits indexing. Test the phone, email, WhatsApp, and contact form on a phone. The form prepares an inquiry for the visitor to send.
 4. Validate the published markup with Schema Markup Validator and check Google feature eligibility separately with Rich Results Test. The business location is given at locality and PIN-code level to preserve residential privacy. The FAQs are visible on the page. [Schema Markup Validator](https://validator.schema.org/) · [Rich Results Test](https://search.google.com/test/rich-results) · [Google Local Business structured data](https://developers.google.com/search/docs/appearance/structured-data/local-business)
 

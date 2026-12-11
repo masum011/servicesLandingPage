@@ -1,62 +1,55 @@
+﻿import {ArrowUpRight} from 'lucide-react';
 import {developerProfile} from '../data/portfolioData';
 
+const links = [
+  {label: 'Home', href: '#top'},
+  {label: 'About', href: '#about'},
+  {label: 'Work', href: '#projects'},
+  {label: 'FAQ', href: '#faq'},
+  {label: 'Contact', href: '#contact'},
+];
+
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="border-t border-bone/10 bg-clay-deep">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 py-10 sm:flex-row sm:items-center">
-        <div>
-          <p className="font-display text-base font-bold text-bone">
-            {developerProfile.name} · Software Development and IT Support
+    <footer>
+      <div className="bg-raised">
+        <div className="content-shell py-14 text-center sm:py-20">
+          <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] font-normal leading-tight tracking-[-0.05em]">
+            Have a project in mind?
+          </h2>
+          <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">
+            Let&rsquo;s talk about what you want to build or improve.
           </p>
-          <p className="mt-1 text-xs text-bone/75">
-            © <span suppressHydrationWarning>{year}</span> {developerProfile.name} · {developerProfile.location}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-6 text-sm font-medium text-bone/75">
-          <a href="#services" className="transition-colors hover:text-acid whitespace-nowrap">
-            Services
-          </a>
-          <a href="#local-services" className="transition-colors hover:text-acid whitespace-nowrap">
-            Local IT Support
-          </a>
-          <a href="#faq" className="transition-colors hover:text-acid whitespace-nowrap">
-            FAQ
-          </a>
-          <a href="#projects" className="transition-colors hover:text-acid whitespace-nowrap">
-            Work
-          </a>
           <a
-            href={developerProfile.whatsappUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="transition-colors hover:text-acid whitespace-nowrap"
+            href="#contact"
+            className="mt-5 inline-flex min-h-11 items-center gap-1 text-sm font-medium underline underline-offset-4 hover:text-muted"
           >
-            WhatsApp
+            Get in touch <ArrowUpRight size={14} aria-hidden="true" />
           </a>
+        </div>
+      </div>
+
+      <div className="footer overflow-hidden bg-[#222222]">
+        <div className="content-shell relative isolate grid gap-5 py-8 md:grid-cols-[auto_1fr] md:items-center md:gap-8 md:py-12">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-3 -z-10 hidden w-36 border-x border-foreground/10 md:block">
+            <div className="absolute inset-x-0 top-1/3 border-t border-foreground/10" />
+          </div>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-3 -z-10 hidden w-36 border-x border-foreground/10 md:block">
+            <div className="absolute inset-x-0 bottom-1/3 border-t border-foreground/10" />
+          </div>
+
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-1 gap-y-2 text-xs text-foreground/85">
+            {links.map(({label, href}) => (
+              <a key={href} href={href} className="rounded-full px-2.5 py-2 transition-colors hover:bg-foreground/10 hover:text-foreground">
+                {label}
+              </a>
+            ))}
+          </nav>
           <a
             href={`mailto:${developerProfile.email}`}
-            className="transition-colors hover:text-acid whitespace-nowrap"
+            className="w-fit text-[clamp(1.5rem,4vw,3rem)] font-light leading-tight tracking-[-0.045em] text-foreground underline-offset-4 hover:underline md:justify-self-end"
           >
-            Email
-          </a>
-          <a
-            href={developerProfile.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="transition-colors hover:text-acid whitespace-nowrap"
-          >
-            GitHub
-          </a>
-          <a
-            href={developerProfile.linkedinUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="transition-colors hover:text-acid whitespace-nowrap"
-          >
-            LinkedIn
+            {developerProfile.email}
           </a>
         </div>
       </div>
