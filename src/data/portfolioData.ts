@@ -1,6 +1,6 @@
-import fintechImage from '../assets/images/project_fintech_ledger_1795268346030.jpg';
-import commerceImage from '../assets/images/project_edge_commerce_1795268346471.jpg';
-import canvasImage from '../assets/images/project_realtime_canvas_1795268345978.jpg';
+import yenoPayImage from '../assets/images/yenopay-live.jpg';
+import jeevanAmruttamImage from '../assets/images/jeevan-amruttam-live.jpg';
+import apnaTeaImage from '../assets/images/apnatea-live.jpg';
 import workflowImage from '../assets/images/project_workflow_cli_1795268346413.jpg';
 
 export interface ExperienceItem {
@@ -431,7 +431,7 @@ export const projects: ProjectItem[] = [
       throughput: '4 RBAC Roles',
       uptime: 'yenopay.com',
     },
-    image: fintechImage,
+    image: yenoPayImage,
     liveUrl: 'https://yenopay.com',
     repoUrl: 'https://github.com/masum011',
     featured: true,
@@ -456,10 +456,10 @@ export const projects: ProjectItem[] = [
     metrics: {
       latency: 'SSR / SSG',
       throughput: 'Supabase',
-      uptime: 'jeevanamrutham.com',
+      uptime: 'jeevanamrittam.com',
     },
-    image: commerceImage,
-    liveUrl: 'https://jeevanamrutham.com',
+    image: jeevanAmruttamImage,
+    liveUrl: 'https://jeevanamrittam.com',
     repoUrl: 'https://github.com/masum011',
     featured: true,
   },
@@ -485,8 +485,8 @@ export const projects: ProjectItem[] = [
       throughput: 'Responsive',
       uptime: 'apnatea.com',
     },
-    image: canvasImage,
-    liveUrl: 'https://apnatea.com',
+    image: apnaTeaImage,
+    liveUrl: 'https://apnatea.com/menu',
     repoUrl: 'https://github.com/masum011',
   },
   {

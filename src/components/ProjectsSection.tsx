@@ -157,14 +157,14 @@ export function ProjectsSection() {
                     className="group block w-full cursor-pointer rounded-lg text-left"
                     aria-haspopup="dialog"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-raised">
+                    <div className="relative aspect-video overflow-hidden rounded-md bg-raised">
                       <ResilientImage
                         src={project.image}
                         alt=""
                         fallbackTitle={project.title}
-                        className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.04]"
+                        className="h-full w-full object-cover object-top transition-transform duration-300 motion-safe:group-hover:scale-[1.04]"
                       />
-                      <div aria-hidden="true" className={`absolute inset-0 grid place-items-center bg-black/25 transition-opacity ${!showAll && index === 1 ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'}`}>
+                      <div aria-hidden="true" className="absolute inset-0 grid place-items-center bg-black/25 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                         <span className="grid size-10 place-items-center rounded-full bg-brand text-white">
                         <ArrowUpRight size={16} aria-hidden="true" />
                       </span>

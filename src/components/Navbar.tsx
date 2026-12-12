@@ -5,7 +5,7 @@ import {getSectionId} from '../sectionRoutes';
 
 const links = [
   {label: 'About', href: '/about'},
-  {label: 'Work', href: '/projects'},
+  {label: 'Latest Works', href: '/projects'},
   {label: 'Experience', href: '/experience'},
   {label: 'Process', href: '/process'},
   {label: 'Stack', href: '/tech-stack'},

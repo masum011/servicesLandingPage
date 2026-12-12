@@ -70,7 +70,7 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
                 src={project.image}
                 alt=""
                 fallbackTitle={project.title}
-                className="aspect-[16/9] w-full object-cover"
+                className="aspect-[16/9] w-full object-cover object-top"
               />
             </div>
 
