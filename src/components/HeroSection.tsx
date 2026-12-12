@@ -41,7 +41,7 @@ export function HeroSection({isLoading = false}: HeroSectionProps) {
             </h1>
           </div>
 
-          <a href="#projects" className="inline-flex min-h-10 w-fit items-center gap-1.5 text-sm font-medium text-brand underline underline-offset-4 hover:text-brand-hover md:absolute md:bottom-[4%] md:left-[9%]">
+          <a href="/projects" className="inline-flex min-h-10 w-fit items-center gap-1.5 text-sm font-medium text-brand underline underline-offset-4 hover:text-brand-hover md:absolute md:bottom-[4%] md:left-[9%]">
             Scroll to work <ArrowDown size={14} aria-hidden="true" />
           </a>
 

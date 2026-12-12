@@ -1,30 +1,34 @@
 ﻿import {useState} from 'react';
 import {ArrowUpRight, Menu, X} from 'lucide-react';
 import {developerProfile} from '../data/portfolioData';
+import {getSectionId} from '../sectionRoutes';
 
 const links = [
-  {label: 'About', href: '#about'},
-  {label: 'Work', href: '#projects'},
-  {label: 'Experience', href: '#experience'},
-  {label: 'Process', href: '#process'},
-  {label: 'Stack', href: '#tech-stack'},
+  {label: 'About', href: '/about'},
+  {label: 'Work', href: '/projects'},
+  {label: 'Experience', href: '/experience'},
+  {label: 'Process', href: '/process'},
+  {label: 'Stack', href: '/tech-stack'},
 ];
 
-export function Navbar() {
+const navUnderline = 'underline-offset-4 hover:underline aria-[current=location]:underline';
+
+export function Navbar({activeSection}: {activeSection?: string}) {
   const [open, setOpen] = useState(false);
+  const current = (href: string) => getSectionId(href) === activeSection ? 'location' : undefined;
 
   return (
     <header className="sticky top-0 z-40 border-b border-foreground/10 bg-surface">
       <div className="content-shell relative flex min-h-14 items-center gap-6">
-        <a href="#top" onClick={() => setOpen(false)} className="inline-flex min-h-9 shrink-0 items-center rounded-md brand-button px-2.5 font-mono text-sm font-semibold" aria-label={developerProfile.name + ', back to top'}>
+        <a href="/" onClick={() => setOpen(false)} className="inline-flex min-h-9 shrink-0 items-center rounded-md brand-button px-2.5 font-mono text-sm font-semibold" aria-label={developerProfile.name + ', back to top'}>
           {'<dev/>'}
         </a>
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 text-xs md:flex">
           {links.map(({label, href}) => (
-            <a key={href} href={href} className="hover:underline underline-offset-4">{label}</a>
+            <a key={href} href={href} aria-current={current(href)} className={navUnderline}>{label}</a>
           ))}
         </nav>
-        <a href="#contact" onClick={() => setOpen(false)} className="ml-auto inline-flex min-h-10 items-center gap-1 whitespace-nowrap text-xs font-medium text-brand underline underline-offset-4 hover:text-brand-hover">
+        <a href="/contact" onClick={() => setOpen(false)} aria-current={current('/contact')} className={`${navUnderline} ml-auto inline-flex min-h-10 items-center gap-1 whitespace-nowrap text-xs font-medium text-brand hover:text-brand-hover`}>
           Get in touch <ArrowUpRight size={14} aria-hidden="true" />
         </a>
         <button
@@ -46,7 +50,7 @@ export function Navbar() {
           }}
         >
           {links.map(({label, href}) => (
-            <a key={href} href={href} onClick={() => setOpen(false)} className="py-3 text-sm">{label}</a>
+            <a key={href} href={href} onClick={() => setOpen(false)} aria-current={current(href)} className={`${navUnderline} py-3 text-sm`}>{label}</a>
           ))}
         </nav>
       </div>

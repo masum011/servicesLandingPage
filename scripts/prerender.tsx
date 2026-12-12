@@ -1,8 +1,9 @@
-import {readFile, writeFile} from 'node:fs/promises';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {renderToString} from 'react-dom/server';
 import App from '../src/App';
 import {businessLocation, localServices} from '../src/data/localServices';
 import {developerProfile} from '../src/data/portfolioData';
+import {sectionRoutes} from '../src/sectionRoutes';
 
 const url = developerProfile.portfolioUrl;
 const personId = `${url}#person`;
@@ -82,3 +83,8 @@ const html = template
   .replace(root, () => `<div id="root">${renderToString(<App />)}</div>`)
   .replace(schema, () => `<script type="application/ld+json">${json}</script>`);
 await writeFile(file, html);
+await Promise.all(Object.keys(sectionRoutes).filter((path) => path !== '/').map(async (path) => {
+  const routeDirectory = new URL(`.${path}/`, file);
+  await mkdir(routeDirectory, {recursive: true});
+  await writeFile(new URL('index.html', routeDirectory), html);
+}));

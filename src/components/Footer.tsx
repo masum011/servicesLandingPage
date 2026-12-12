@@ -3,11 +3,11 @@ import {developerProfile} from '../data/portfolioData';
 import {SocialLinks} from './SocialLinks';
 
 const links = [
-  {label: 'Home', href: '#top'},
-  {label: 'About', href: '#about'},
-  {label: 'Work', href: '#projects'},
-  {label: 'FAQ', href: '#faq'},
-  {label: 'Contact', href: '#contact'},
+  {label: 'Home', href: '/'},
+  {label: 'About', href: '/about'},
+  {label: 'Work', href: '/projects'},
+  {label: 'FAQ', href: '/faq'},
+  {label: 'Contact', href: '/contact'},
 ];
 
 export function Footer() {
@@ -22,7 +22,7 @@ export function Footer() {
             Let&rsquo;s talk about what you want to build or improve.
           </p>
           <a
-            href="#contact"
+            href="/contact"
             className="mt-5 inline-flex min-h-11 items-center gap-1 rounded-md brand-button px-4 text-sm font-medium"
           >
             Get in touch <ArrowUpRight size={14} aria-hidden="true" />

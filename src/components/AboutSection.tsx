@@ -49,7 +49,7 @@ export function AboutSection() {
         </div>
 
         <div className="flex flex-col items-start justify-between gap-7 sm:col-span-2 sm:grid sm:grid-cols-[auto_1fr] sm:items-center md:col-span-1 md:flex md:items-start">
-          <a href="#contact" aria-label={'Contact ' + developerProfile.name} className="group relative block w-32 overflow-hidden rounded-md bg-foreground/15 sm:w-36 md:self-center">
+          <a href="/contact" aria-label={'Contact ' + developerProfile.name} className="group relative block w-32 overflow-hidden rounded-md bg-foreground/15 sm:w-36 md:self-center">
             <img src={portrait} alt="" width={1254} height={1254} loading="lazy" className="aspect-[5/4] w-full object-cover object-top" />
             <span className="absolute inset-0 grid place-items-center">
               <span className="grid size-9 place-items-center rounded-full bg-brand text-white transition-transform motion-safe:group-hover:-translate-y-1">
