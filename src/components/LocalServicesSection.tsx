@@ -7,7 +7,7 @@ export function LocalFaqSection() {
       <div className="mt-8 border-b border-foreground/15">
         {localFaq.map(({question, answer}) => (
           <details key={question} className="border-t border-foreground/15">
-            <summary className="cursor-pointer py-5 font-medium text-foreground hover:text-accent">{question}</summary>
+            <summary className="cursor-pointer py-5 font-medium text-brand hover:text-brand-hover">{question}</summary>
             <p className="max-w-3xl pb-4 text-sm leading-relaxed text-foreground/90">{answer}</p>
           </details>
         ))}

@@ -28,7 +28,7 @@ export default function App() {
             <aside className="relative isolate overflow-hidden rounded-lg bg-accent px-6 py-14 text-center text-on-accent sm:py-18">
               <img src={workspaceImage} alt="" width={1200} height={896} loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-30 grayscale" />
               <p className="text-2xl tracking-tight sm:text-3xl">Have a project in mind?</p>
-              <a href="#contact" className="mt-4 inline-flex min-h-10 items-center gap-1 text-sm underline underline-offset-4">
+              <a href="#contact" className="mt-4 inline-flex min-h-10 items-center gap-1 rounded-md brand-button px-4 text-sm">
                 Get in touch <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </aside>

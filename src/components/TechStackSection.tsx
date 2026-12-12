@@ -27,14 +27,14 @@ export function TechStackSection() {
             aria-selected={!showCodeArray}
             onClick={() => setShowCodeArray(false)}
             className={`relative rounded-md px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-              !showCodeArray ? 'text-on-accent' : 'text-foreground/65 hover:text-foreground'
+              !showCodeArray ? 'text-white' : 'brand-option'
             }`}
           >
             {!showCodeArray && (
               <motion.span
                 layoutId="stack-view-pill"
                 transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                className="absolute inset-0 rounded-md bg-accent"
+                className="absolute inset-0 rounded-md bg-brand"
               />
             )}
             <span className="relative z-10">Matrix View</span>
@@ -45,14 +45,14 @@ export function TechStackSection() {
             aria-selected={showCodeArray}
             onClick={() => setShowCodeArray(true)}
             className={`relative rounded-md px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-              showCodeArray ? 'text-on-accent' : 'text-foreground/65 hover:text-foreground'
+              showCodeArray ? 'text-white' : 'brand-option'
             }`}
           >
             {showCodeArray && (
               <motion.span
                 layoutId="stack-view-pill"
                 transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                className="absolute inset-0 rounded-md bg-accent"
+                className="absolute inset-0 rounded-md bg-brand"
               />
             )}
             <span className="relative z-10">Array Code</span>

@@ -16,15 +16,15 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-foreground/10 bg-surface">
       <div className="content-shell relative flex min-h-14 items-center gap-6">
-        <a href="#top" onClick={() => setOpen(false)} className="shrink-0 text-base font-semibold tracking-tight" aria-label={developerProfile.name + ', back to top'}>
-          {developerProfile.handle}
+        <a href="#top" onClick={() => setOpen(false)} className="inline-flex min-h-9 shrink-0 items-center rounded-md brand-button px-2.5 font-mono text-sm font-semibold" aria-label={developerProfile.name + ', back to top'}>
+          {'<dev/>'}
         </a>
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 text-xs md:flex">
           {links.map(({label, href}) => (
             <a key={href} href={href} className="hover:underline underline-offset-4">{label}</a>
           ))}
         </nav>
-        <a href="#contact" onClick={() => setOpen(false)} className="ml-auto inline-flex min-h-10 items-center gap-1 whitespace-nowrap text-xs underline underline-offset-4">
+        <a href="#contact" onClick={() => setOpen(false)} className="ml-auto inline-flex min-h-10 items-center gap-1 whitespace-nowrap text-xs font-medium text-brand underline underline-offset-4 hover:text-brand-hover">
           Get in touch <ArrowUpRight size={14} aria-hidden="true" />
         </a>
         <button
@@ -33,7 +33,7 @@ export function Navbar() {
           aria-controls="mobile-navigation"
           aria-label={open ? 'Close navigation' : 'Open navigation'}
           onClick={() => setOpen(!open)}
-          className="grid size-10 shrink-0 place-items-center md:hidden"
+          className="grid size-10 shrink-0 place-items-center rounded-md bg-transparent text-brand hover:text-brand-hover md:hidden"
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>

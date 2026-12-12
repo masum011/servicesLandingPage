@@ -7,8 +7,9 @@
   --color-raised: #eeeeee;
   --color-foreground: #222222;
   --color-accent: #222222;
-  --color-accent-hover: #414141;
   --color-on-accent: #ffffff;
+  --color-brand: #405b57;
+  --color-brand-hover: #334945;
   --color-muted: #666666;
   --color-subtle: #7b7b7b;
   --font-display: "Aeonik", "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -23,6 +24,14 @@
 
 @utility content-shell {
   @apply mx-auto w-full max-w-6xl px-6;
+}
+
+@utility brand-button {
+  @apply bg-brand text-white transition-colors hover:bg-brand-hover;
+}
+
+@utility brand-option {
+  @apply bg-brand/10 text-brand hover:bg-brand/20;
 }
 
 @layer base {

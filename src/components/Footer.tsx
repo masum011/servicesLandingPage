@@ -1,5 +1,6 @@
-﻿import {ArrowUpRight} from 'lucide-react';
+import {ArrowUpRight} from 'lucide-react';
 import {developerProfile} from '../data/portfolioData';
+import {SocialLinks} from './SocialLinks';
 
 const links = [
   {label: 'Home', href: '#top'},
@@ -22,7 +23,7 @@ export function Footer() {
           </p>
           <a
             href="#contact"
-            className="mt-5 inline-flex min-h-11 items-center gap-1 text-sm font-medium underline underline-offset-4 hover:text-muted"
+            className="mt-5 inline-flex min-h-11 items-center gap-1 rounded-md brand-button px-4 text-sm font-medium"
           >
             Get in touch <ArrowUpRight size={14} aria-hidden="true" />
           </a>
@@ -51,6 +52,7 @@ export function Footer() {
           >
             {developerProfile.email}
           </a>
+          <SocialLinks className="md:col-span-2" />
         </div>
       </div>
     </footer>

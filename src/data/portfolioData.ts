@@ -90,19 +90,20 @@ export interface EducationItem {
 export const developerProfile = {
   name: 'Masum Reza',
   handle: 'Masum.dev',
-  role: 'Full-Stack Web Developer & Independent Consultant',
+  role: 'Full-Stack Software Developer & Independent Consultant',
   email: 'masumre1010@gmail.com',
   phone: '+91 98001 41571',
   whatsappNumber: '919800141571',
   whatsappUrl:
     'https://wa.me/919800141571?text=Hi%20Masum%2C%20I%20would%20like%20to%20discuss%20a%20web%20development%20project.',
-  location: 'Chanchal, Malda, West Bengal, India',
+  location: 'Malda',
   availability: 'Available for New Client Projects & Retainers',
   cvPdfPath: '/assets/aistudio/MasumReza_Frontend_914d87a5.pdf',
   cvFileName: 'MasumReza_Frontend_CV.pdf',
   portfolioUrl: 'https://masumdev.in/',
   githubUrl: 'https://github.com/masum011',
   linkedinUrl: 'https://www.linkedin.com/in/masum-reza',
+  upworkUrl: 'https://www.upwork.com/freelancers/masumr9',
   summary:
     'Software Developer with 3 years of professional experience independently delivering end-to-end web applications—covering frontend UI, backend APIs, database architecture, technical SEO, and production VPS deployment.',
   primaryStack: [
@@ -440,7 +441,7 @@ export const projects: ProjectItem[] = [
     title: 'Jeevan Amruttam — Business Platform',
     category: 'Next.js',
     year: '2025',
-    role: 'Full-Stack Web Developer',
+    role: 'Full-Stack Software Developer',
     tagline: 'Scalable Next.js & React business website backed by Supabase.',
     description:
       'Engineered a responsive business web platform with scalable Next.js frontend architecture, clean Tailwind CSS styling, technical SEO, and Supabase database/backend integration.',

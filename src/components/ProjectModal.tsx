@@ -58,7 +58,7 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-foreground/15 bg-raised text-foreground transition-colors hover:border-accent hover:text-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg brand-button cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 aria-label="Close project details"
               >
                 <X className="h-5 w-5" />
@@ -132,7 +132,7 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex h-10 items-center gap-2 rounded-lg border border-foreground/15 px-4 text-xs font-semibold text-foreground transition-colors hover:border-accent hover:text-accent whitespace-nowrap"
+                    className="inline-flex h-10 items-center gap-2 rounded-lg brand-button px-4 text-xs font-semibold whitespace-nowrap"
                   >
                     <Github className="h-4 w-4" aria-hidden="true" />
                     Source Code
@@ -142,7 +142,7 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-accent px-4 text-xs font-semibold text-on-accent transition-colors hover:bg-accent-hover whitespace-nowrap"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg brand-button px-4 text-xs font-semibold whitespace-nowrap"
                 >
                   Live Deployment
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />

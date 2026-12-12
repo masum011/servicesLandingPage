@@ -22,7 +22,7 @@ export function HeroSection({isLoading = false}: HeroSectionProps) {
           <div aria-hidden="true" className="absolute inset-y-[10%] left-0 hidden flex-col items-center gap-4 text-[10px] text-muted md:flex">
             <span className="rotate-180 [writing-mode:vertical-rl]">Software developer</span>
             <span className="w-px flex-1 bg-foreground/15" />
-            <span className="rotate-180 [writing-mode:vertical-rl]">Chanchal</span>
+            <span className="rotate-180 [writing-mode:vertical-rl]">Malda</span>
           </div>
 
           <ul className="flex flex-wrap gap-x-7 gap-y-4 md:absolute md:left-[9%] md:top-[14%] lg:gap-x-9">
@@ -37,11 +37,11 @@ export function HeroSection({isLoading = false}: HeroSectionProps) {
           <div className="md:absolute md:left-[9%] md:top-[38%] md:w-[37%]">
             <p aria-hidden="true" className="text-[clamp(5.75rem,16vw,11.5rem)] font-light leading-[0.82] tracking-[-0.095em]">Hello</p>
             <h1 id="hero-title" className="mt-3 max-w-[27rem] text-sm font-medium leading-snug md:mt-4 lg:text-base">
-              {developerProfile.name} &middot; Software Developer and IT Support in Chanchal
+              {developerProfile.name} &middot; Software Developer and IT Support in Malda
             </h1>
           </div>
 
-          <a href="#projects" className="inline-flex min-h-10 w-fit items-center gap-1.5 text-sm text-muted underline-offset-4 hover:text-foreground hover:underline md:absolute md:bottom-[4%] md:left-[9%]">
+          <a href="#projects" className="inline-flex min-h-10 w-fit items-center gap-1.5 text-sm font-medium text-brand underline underline-offset-4 hover:text-brand-hover md:absolute md:bottom-[4%] md:left-[9%]">
             Scroll to work <ArrowDown size={14} aria-hidden="true" />
           </a>
 

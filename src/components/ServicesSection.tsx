@@ -55,14 +55,14 @@ export function ServicesSection({onSelectProjectType}: ServicesSectionProps) {
             aria-selected={!showCode}
             onClick={() => setShowCode(false)}
             className={`relative rounded-md px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-              !showCode ? 'text-on-accent' : 'text-foreground/65 hover:text-foreground'
+              !showCode ? 'text-white' : 'brand-option'
             }`}
           >
             {!showCode && (
               <motion.span
                 layoutId="services-view-pill"
                 transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                className="absolute inset-0 rounded-md bg-accent"
+                className="absolute inset-0 rounded-md bg-brand"
               />
             )}
             <span className="relative z-10">Service Grid</span>
@@ -73,14 +73,14 @@ export function ServicesSection({onSelectProjectType}: ServicesSectionProps) {
             aria-selected={showCode}
             onClick={() => setShowCode(true)}
             className={`relative rounded-md px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-              showCode ? 'text-on-accent' : 'text-foreground/65 hover:text-foreground'
+              showCode ? 'text-white' : 'brand-option'
             }`}
           >
             {showCode && (
               <motion.span
                 layoutId="services-view-pill"
                 transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                className="absolute inset-0 rounded-md bg-accent"
+                className="absolute inset-0 rounded-md bg-brand"
               />
             )}
             <span className="relative z-10">Array Code</span>
@@ -185,21 +185,21 @@ export function ServicesSection({onSelectProjectType}: ServicesSectionProps) {
               key={item.id}
               type="button"
               onClick={() => onSelectProjectType(item.title)}
-              className="group flex flex-col justify-between rounded-xl border border-foreground/10 bg-surface p-5 text-left transition-colors duration-150 hover:border-accent/70 hover:bg-raised cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="group flex flex-col justify-between rounded-xl border border-brand/30 brand-option p-5 text-left transition-colors duration-150 hover:border-brand cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className="text-base font-bold text-foreground group-hover:text-accent transition-colors">
+                  <h4 className="text-base font-bold text-brand">
                     {item.title}
                   </h4>
                   <ArrowRight
-                    className="h-4 w-4 shrink-0 text-foreground/40 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-accent"
+                    className="h-4 w-4 shrink-0 text-brand transition-transform duration-150 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-foreground/75">{item.outcome}</p>
               </div>
-              <p className="mt-4 font-mono text-[11px] text-accent/90">{item.typicalStack}</p>
+              <p className="mt-4 font-mono text-[11px] text-brand">{item.typicalStack}</p>
             </button>
           ))}
         </div>

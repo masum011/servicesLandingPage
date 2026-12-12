@@ -86,8 +86,8 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                     onClick={() => setActiveTab('summary')}
                     className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       activeTab === 'summary'
-                        ? 'bg-accent text-on-accent'
-                        : 'text-foreground/70 hover:text-foreground'
+                        ? 'brand-button'
+                        : 'brand-option'
                     }`}
                   >
                     Structured CV
@@ -99,8 +99,8 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                     onClick={() => setActiveTab('sheet')}
                     className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       activeTab === 'sheet'
-                        ? 'bg-accent text-on-accent'
-                        : 'text-foreground/70 hover:text-foreground'
+                        ? 'brand-button'
+                        : 'brand-option'
                     }`}
                   >
                     <FileText className="h-3.5 w-3.5" aria-hidden="true" />
@@ -111,7 +111,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-foreground/15 bg-raised text-foreground transition-colors hover:border-accent hover:text-accent cursor-pointer"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg brand-button cursor-pointer"
                   aria-label="Close resume preview"
                 >
                   <X className="h-5 w-5" />
@@ -381,7 +381,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-foreground/15 px-4 text-xs font-semibold text-foreground transition-colors hover:border-accent hover:text-accent cursor-pointer whitespace-nowrap"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg brand-button px-4 text-xs font-semibold cursor-pointer whitespace-nowrap"
                 >
                   <Printer className="h-4 w-4" aria-hidden="true" />
                   Print / Save PDF
@@ -390,7 +390,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                   type="button"
                   disabled={downloadState === 'loading'}
                   onClick={handleDownloadPdf}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-accent px-5 text-xs font-semibold text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60 cursor-pointer whitespace-nowrap"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg brand-button px-5 text-xs font-semibold disabled:opacity-60 cursor-pointer whitespace-nowrap"
                 >
                   {downloadState === 'done' ? (
                     <>

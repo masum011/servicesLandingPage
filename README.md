@@ -1,6 +1,6 @@
 # MDev — Masum Reza | Software Development and IT Support
 
-Portfolio and service website for **Masum Reza**, a software developer and technical support provider based in Chanchal, Malda. [masumdev.in](https://masumdev.in)
+Portfolio and service website for **Masum Reza**, a software developer and technical support provider based in Malda. [masumdev.in](https://masumdev.in)
 
 ## Overview
 

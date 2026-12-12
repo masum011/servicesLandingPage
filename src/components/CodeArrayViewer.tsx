@@ -152,11 +152,11 @@ export function CodeArrayViewer<T extends CodeObjectItem>({
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-foreground/15 bg-raised px-3 font-mono text-xs font-medium text-foreground transition-colors duration-150 hover:border-accent hover:text-accent whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md brand-button px-3 font-mono text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           {copied ? (
             <>
-              <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
               Copied TS
             </>
           ) : (
@@ -209,8 +209,8 @@ export function CodeArrayViewer<T extends CodeObjectItem>({
                 onSelectItem ? 'cursor-pointer' : ''
               } ${
                 isSelected
-                  ? 'bg-accent/20 ring-1 ring-accent/60'
-                  : 'hover:bg-foreground/[0.04]'
+                  ? 'bg-brand/20 ring-1 ring-brand/60'
+                  : onSelectItem ? 'hover:bg-brand/10' : 'hover:bg-foreground/[0.04]'
               }`}
             >
               {isCollapsed ? (
@@ -224,7 +224,7 @@ export function CodeArrayViewer<T extends CodeObjectItem>({
                       e.stopPropagation();
                       toggleCollapse(item.id);
                     }}
-                    className="inline-flex items-center gap-1.5 text-left text-foreground/80 hover:text-accent cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-sm brand-option px-1 text-left cursor-pointer"
                     aria-label={`Expand ${previewLabel}`}
                   >
                     <ChevronRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
@@ -257,7 +257,7 @@ export function CodeArrayViewer<T extends CodeObjectItem>({
                                 e.stopPropagation();
                                 toggleCollapse(item.id);
                               }}
-                              className="inline-flex items-center gap-1 text-[11px] text-foreground/45 opacity-0 transition-opacity group-hover:opacity-100 hover:text-accent focus-visible:opacity-100 cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-sm brand-button px-1 text-[11px] opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 cursor-pointer"
                               aria-label={`Collapse ${previewLabel}`}
                             >
                               <ChevronDown className="h-3 w-3" aria-hidden="true" />

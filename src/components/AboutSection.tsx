@@ -1,10 +1,11 @@
 ﻿import {ArrowUpRight, Code2, MapPin, Sparkle} from 'lucide-react';
 import portrait from '../assets/images/hero-portrait.png';
 import {developerProfile, heroMetrics} from '../data/portfolioData';
+import {SocialLinks} from './SocialLinks';
 
 const highlights = [
   'I build websites and apps, from the first interface to deployment.',
-  'I provide on-site IT support in Chanchal and remote help with software and website issues.',
+  'I provide on-site IT support in Malda and remote help with software and website issues.',
 ];
 
 export function AboutSection() {
@@ -20,10 +21,13 @@ export function AboutSection() {
               I&rsquo;m {developerProfile.name}, an independent software developer helping businesses build and maintain their digital tools.
             </p>
           </div>
-          <p className="inline-flex items-center gap-2 text-xs leading-relaxed text-muted">
-            <MapPin size={14} aria-hidden="true" />
-            {developerProfile.location}
-          </p>
+          <div className="grid gap-3">
+            <p className="inline-flex items-center gap-2 text-xs leading-relaxed text-muted">
+              <MapPin size={14} aria-hidden="true" />
+              {developerProfile.location}
+            </p>
+            <SocialLinks />
+          </div>
         </div>
 
         <div className="flex flex-col rounded-lg bg-canvas p-4">
@@ -48,7 +52,7 @@ export function AboutSection() {
           <a href="#contact" aria-label={'Contact ' + developerProfile.name} className="group relative block w-32 overflow-hidden rounded-md bg-foreground/15 sm:w-36 md:self-center">
             <img src={portrait} alt="" width={1254} height={1254} loading="lazy" className="aspect-[5/4] w-full object-cover object-top" />
             <span className="absolute inset-0 grid place-items-center">
-              <span className="grid size-9 place-items-center rounded-full bg-canvas text-foreground transition-transform motion-safe:group-hover:-translate-y-1">
+              <span className="grid size-9 place-items-center rounded-full bg-brand text-white transition-transform motion-safe:group-hover:-translate-y-1">
                 <ArrowUpRight size={16} aria-hidden="true" />
               </span>
             </span>

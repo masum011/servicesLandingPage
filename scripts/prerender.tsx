@@ -7,10 +7,15 @@ import {developerProfile} from '../src/data/portfolioData';
 const url = developerProfile.portfolioUrl;
 const personId = `${url}#person`;
 const businessId = `${url}#business`;
-const chanchal = {
+const serviceDistrict = {
+  '@type': 'AdministrativeArea',
+  name: businessLocation.district,
+  containedInPlace: {'@type': 'AdministrativeArea', name: businessLocation.region},
+};
+const nearbyServiceArea = {
   '@type': 'Place',
-  name: businessLocation.locality,
-  containedInPlace: {'@type': 'AdministrativeArea', name: `${businessLocation.district}, ${businessLocation.region}`},
+  name: businessLocation.nearbyServiceArea,
+  containedInPlace: serviceDistrict,
 };
 
 const structuredData = {
@@ -22,7 +27,7 @@ const structuredData = {
       name: developerProfile.name,
       url,
       jobTitle: 'Software Developer & Technical Support Service Provider',
-      sameAs: [developerProfile.githubUrl, developerProfile.linkedinUrl],
+      sameAs: [developerProfile.githubUrl, developerProfile.linkedinUrl, developerProfile.upworkUrl],
     },
     {
       '@type': 'WebSite',
@@ -43,23 +48,22 @@ const structuredData = {
       email: developerProfile.email,
       address: {
         '@type': 'PostalAddress',
-        addressLocality: businessLocation.locality,
         addressRegion: businessLocation.region,
-        postalCode: businessLocation.postalCode,
         addressCountry: businessLocation.country,
       },
-      areaServed: chanchal,
+      areaServed: serviceDistrict,
     },
     ...localServices.map((service) => ({
       '@type': 'Service',
       '@id': `${url}#${service.id}`,
-      url: `${url}#${service.id}`,
+      url: `${url}#contact`,
       name: service.title,
       serviceType: service.title,
       description: service.description,
       provider: {'@id': businessId},
+      ...(service.id === 'software-development' && {areaServed: [serviceDistrict, nearbyServiceArea]}),
       ...(service.id === 'doorstep-support'
-        ? {areaServed: chanchal}
+        ? {areaServed: serviceDistrict}
         : {availableChannel: {'@type': 'ServiceChannel', serviceUrl: `${url}#contact`}}),
     })),
   ],

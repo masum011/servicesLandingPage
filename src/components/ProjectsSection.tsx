@@ -57,14 +57,14 @@ export function ProjectsSection() {
                     type="button"
                     onClick={() => setActiveCategory(cat)}
                     className={`relative rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                      active ? 'text-on-accent' : 'text-foreground/65 hover:text-foreground'
+                      active ? 'text-white' : 'brand-option'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="proj-cat-pill"
                         transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                        className="absolute inset-0 rounded-md bg-accent"
+                        className="absolute inset-0 rounded-md bg-brand"
                       />
                     )}
                     <span className="relative z-10">{cat}</span>
@@ -93,14 +93,14 @@ export function ProjectsSection() {
                     aria-selected={active}
                     onClick={() => setViewMode(mode.id)}
                     className={`relative rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                      active ? 'text-foreground' : 'text-foreground/65 hover:text-foreground'
+                      active ? 'text-white' : 'brand-option'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="proj-mode-pill"
                         transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                        className="absolute inset-0 rounded-md bg-raised ring-1 ring-accent"
+                        className="absolute inset-0 rounded-md bg-brand"
                       />
                     )}
                     <span className="relative z-10">{mode.label}</span>
@@ -165,12 +165,12 @@ export function ProjectsSection() {
                         className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.04]"
                       />
                       <div aria-hidden="true" className={`absolute inset-0 grid place-items-center bg-black/25 transition-opacity ${!showAll && index === 1 ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'}`}>
-                        <span className="grid size-10 place-items-center rounded-full bg-accent text-on-accent">
+                        <span className="grid size-10 place-items-center rounded-full bg-brand text-white">
                         <ArrowUpRight size={16} aria-hidden="true" />
                       </span>
                       </div>
                     </div>
-                    <h3 className="mt-2 text-sm font-medium leading-snug tracking-tight group-hover:underline">{project.title}</h3>
+                    <h3 className="mt-2 text-sm font-medium leading-snug tracking-tight text-brand group-hover:underline">{project.title}</h3>
                     <p className="mt-0.5 text-[11px] text-muted">{project.category} &middot; {project.year}</p>
                   </button>
                 </motion.article>
@@ -210,7 +210,7 @@ export function ProjectsSection() {
             }
             setShowAll(!showAll);
           }}
-          className="mx-auto mt-5 flex min-h-11 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
+          className="mx-auto mt-5 flex min-h-11 items-center gap-2 rounded-md brand-button px-4 text-sm font-medium"
         >
           <ArrowRight size={15} aria-hidden="true" />
           {showAll ? 'View Less' : 'View More'}

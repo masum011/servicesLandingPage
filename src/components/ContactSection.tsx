@@ -89,16 +89,16 @@ export function ContactSection() {
                 href={developerProfile.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover whitespace-nowrap"
+                className="inline-flex h-11 items-center gap-2 rounded-lg brand-button px-5 text-sm font-semibold transition-colors whitespace-nowrap"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 Chat on WhatsApp
               </a>
               <a
                 href={`mailto:${developerProfile.email}`}
-                className="inline-flex h-11 items-center gap-2 rounded-lg border border-foreground/20 bg-raised px-5 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent whitespace-nowrap"
+                className="inline-flex h-11 items-center gap-2 rounded-lg brand-button px-5 text-sm font-semibold whitespace-nowrap"
               >
-                <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
+                <Mail className="h-4 w-4" aria-hidden="true" />
                 Email Directly
               </a>
             </div>
@@ -117,11 +117,11 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex h-7 items-center gap-1.5 rounded-md border border-foreground/15 bg-raised px-2.5 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent cursor-pointer"
+                  className="inline-flex h-7 items-center gap-1.5 rounded-md brand-button px-2.5 text-xs font-medium cursor-pointer"
                 >
                   {copiedEmail ? (
                     <>
-                      <Check className="h-3 w-3 text-accent" aria-hidden="true" />
+                      <Check className="h-3 w-3" aria-hidden="true" />
                       Copied
                     </>
                   ) : (
@@ -145,16 +145,16 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={handleDownloadCv}
-                className="mt-3 inline-flex h-9 items-center gap-2 rounded-lg border border-accent/50 bg-raised px-3.5 text-xs font-semibold text-foreground transition-colors hover:border-accent hover:text-accent cursor-pointer"
+                className="mt-3 inline-flex h-9 items-center gap-2 rounded-lg brand-button px-3.5 text-xs font-semibold cursor-pointer"
               >
                 {cvDownloaded ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     Downloaded CV (PDF)
                   </>
                 ) : (
                   <>
-                    <Download className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     Download Developer CV (PDF)
                   </>
                 )}
@@ -186,16 +186,16 @@ export function ContactSection() {
                   href={whatsappSummaryUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-accent px-4 text-xs font-semibold text-on-accent transition-colors hover:bg-accent-hover"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg brand-button px-4 text-xs font-semibold transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   Send Brief via WhatsApp
                 </a>
                 <a
                   href={mailtoSummaryUrl}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-foreground/20 px-4 text-xs font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg brand-button px-4 text-xs font-semibold"
                 >
-                  <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <Mail className="h-4 w-4" aria-hidden="true" />
                   Open in Email App
                 </a>
                 <button
@@ -210,7 +210,7 @@ export function ContactSection() {
                       message: '',
                     });
                   }}
-                  className="inline-flex h-10 items-center rounded-lg px-3 text-xs font-medium text-foreground/70 transition-colors hover:text-foreground cursor-pointer"
+                  className="inline-flex h-10 items-center rounded-lg brand-button px-3 text-xs font-medium cursor-pointer"
                 >
                   Edit Brief
                 </button>
@@ -312,7 +312,7 @@ export function ContactSection() {
 
               <button
                 type="submit"
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-6 text-sm font-semibold text-on-accent transition-colors duration-150 hover:bg-accent-hover whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+                className="inline-flex h-11 items-center gap-2 rounded-lg brand-button px-6 text-sm font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
               >
                 Submit Project Inquiry
                 <Send className="h-4 w-4" aria-hidden="true" />

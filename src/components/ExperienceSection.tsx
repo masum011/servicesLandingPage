@@ -41,14 +41,14 @@ export function ExperienceSection() {
                 aria-selected={active}
                 onClick={() => setViewMode(tab.id)}
                 className={`relative rounded-md px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                  active ? 'text-on-accent' : 'text-foreground/65 hover:text-foreground'
+                  active ? 'text-white' : 'brand-option'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="exp-view-pill"
                     transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                    className="absolute inset-0 rounded-md bg-accent"
+                    className="absolute inset-0 rounded-md bg-brand"
                   />
                 )}
                 <span className="relative z-10">{tab.label}</span>
@@ -119,7 +119,7 @@ export function ExperienceSection() {
                           <span className="mt-1 block text-xs text-muted">{exp.company}</span>
                         </span>
                         <span className="text-xs text-muted">{exp.period}</span>
-                        <span aria-hidden="true" className="text-lg leading-none"><span className="group-open:hidden">+</span><span className="hidden group-open:inline">&minus;</span></span>
+                        <span aria-hidden="true" className="text-lg leading-none text-brand"><span className="group-open:hidden">+</span><span className="hidden group-open:inline">&minus;</span></span>
                       </summary>
                       <div className="pb-5 text-sm leading-relaxed text-muted">
                         <p>{exp.summary}</p>
