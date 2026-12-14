@@ -56,10 +56,30 @@ export default function App() {
     };
 
     const restoreSection = () => syncLocation(true);
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'));
+    const updateActiveSection = () => {
+      const readingLine = Math.max(96, window.innerHeight / 3);
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      let current: string | undefined;
+      for (const section of sections) {
+        if (!atBottom && section.getBoundingClientRect().top > readingLine) break;
+        current = section.id;
+      }
+      setActiveSection(current);
+    };
+
     syncLocation(false);
+    updateActiveSection();
+    const observer = new ResizeObserver(updateActiveSection);
+    sections.forEach(section => observer.observe(section));
+    window.addEventListener('scroll', updateActiveSection, {passive: true});
+    window.addEventListener('resize', updateActiveSection);
     document.addEventListener('click', navigate);
     window.addEventListener('popstate', restoreSection);
     return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
       document.removeEventListener('click', navigate);
       window.removeEventListener('popstate', restoreSection);
     };
